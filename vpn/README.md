@@ -8,3 +8,28 @@ age1pq1uteg2qf4rsujj2dnxuqqkguleleqxk86pse4cmnyuzeasvkt7dcuyrxfpq5lpxwnwsqw3ws3g
 
 私钥
 AGE-SECRET-KEY-PQ-1VA3S5QV2GVWNFF39KLXHXU9DJLLZSH9A2NMLKRLNENYEPFX7TF2Q9DMPDX
+
+
+部署方法，
+注册，cf和域名
+把域名托管到cf
+获取uuid
+https://t.me/c/2928577685/31
+把频道的_worker.zip解压
+打开里面的_worker.js
+更换为你的uuid保存。然后不要动其它的。
+接着把 _worker.js压缩成_worker.zip
+去cf部署page传zip
+然后自定义域名。
+然后部署完成。
+
+然后下载cangjingkong.yaml文件
+
+
+把 域名和uuid，分别 搜索替换全部 为你自己的。
+完工。
+
+
+cangjingkong配置文件里
+可以更换优选ip
+和pyip
