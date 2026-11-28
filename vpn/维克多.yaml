@@ -1,0 +1,5608 @@
+# 苍井空 2026 🐴 躺平的床上不止你和我。
+# 悠哉⚙️功能设置与覆写
+# 悠哉配置文件 2026 年08月28日
+# 悠哉TG https://t.me/fuchenyouzaibot
+
+# 悠哉⚙️ 核心运行与性能 功能设置与覆写 悠哉配置文件 2026 年08月28日 悠哉TG https://t.me/fuchenyouzaibot
+
+mode: rule
+
+# 流量运行模式
+# rule = 按规则分流（走代理、直连或拒绝，按规则判断）
+# global = 全局代理（全部走代理）
+# direct = 全局直连（全部不走代理）
+# 当前：rule（精细化控制模式）
+
+
+
+log-level: info
+
+# 日志等级：
+# debug详细日志
+# info正常运行日志
+# warning只警告
+# error只报错
+# silent无日志
+# 当前info（日常最稳妥）
+
+
+
+unified-delay: true
+
+# 统一延迟计算方式
+# 让不同协议不同节点的延迟数据可比可信。
+
+
+
+tcp-concurrent: true
+
+# 开启 TCP 并发连接，会同时建立多条连接，
+# 挑出最快的那条，显著提升多任务场景速度（下载、多页面访问等）。
+
+
+
+# === 🔐 网络协议与安全伪装 ====================
+
+
+
+ipv6: true
+
+# 开启 IPv6 支持，能使用 IPv6 网络解析与访问。
+# true = 开启
+# false = 关闭
+
+
+
+# === 🧠 进程与局域网控制 ====================
+
+
+
+
+find-process-mode: always
+
+# 强制识别所有流量来自哪个应用进程，方便精准控制进程分流。
+
+# always（强制匹配）
+# strict（智能判断）
+# off（不匹配）
+
+
+
+allow-lan: true
+
+# 允许局域网其他设备（手机、平板、电脑等）通过你的代理上网。
+# true = 局域网设备可使用你的代理服务
+# false = 拒绝局域网访问
+
+
+
+# === 👂🏻 基础监听与端口配置 =================
+
+
+
+bind-address: "*"
+
+# 监听地址：控制代理服务对外暴露的 IP
+# 可选：* (监听所有网卡/IP) 
+# 当前：* (监听所有，确保局域网/外网都能接入)
+
+
+
+redir-port: 7892
+
+# 透明代理端口 (Redir)：用于 Linux/Mac 系统的透明流量转发
+
+
+
+tproxy-port: 7893
+
+# TProxy 透明代理端口：Linux 下的高级透明代理模式
+# 支持 TCP/UDP，能还原真实源 IP，分流最精准
+
+
+
+port: 9521
+
+# HTTP 代理端口：专门处理 HTTP 协议的代理端口
+# 浏览器、部分 App 可直接配置此端口使用
+
+
+
+socks-port: 9125
+
+# SOCKS5 代理端口：通用代理协议，支持 TCP 和 UDP
+# 游戏、终端工具、部分 App 常用此协议
+
+
+
+mixed-port: 9527
+
+# 混合代理端口：HTTP + SOCKS5 二合一端口
+# 一个端口同时支持两种协议，方便软件接入，无需区分
+
+
+
+# === 🌏 局域网访问控制 =================
+
+
+# 局域网白名单：允许哪些 IP 段的设备可以连接代理
+# 格式：CIDR 网段
+# 当前：默认允许所有 (0.0.0.0/0 代表所有 IPv4，::/0 代表所有 IPv6)
+
+lan-allowed-ips:
+  - "0.0.0.0/0"
+  - "::/0"
+
+
+
+# 局域网黑名单：禁止哪些 IP 段的设备连接代理 (优先级高于白名单)
+# 格式：CIDR 网段
+# 当前：禁止单个 IP (192.168.0.100这台设备不能用)
+
+lan-disallowed-ips:
+  - "192.168.0.100/32"
+
+
+
+# === ⚠️ 安全认证 =================
+
+
+
+# 代理端口认证：给 HTTP/SOCKS/Mixed 端口加密码保护
+# 防止未授权设备滥用代理，保障安全
+# 格式：用户名:密码
+# 当前：用户名 youzai，密码 TGfuchenyouzaibot
+
+authentication:
+  - "youzai:TGfuchenyouzaibot"
+
+
+
+# 免验证白名单：内网/本机 IP 接入时，无需输入账号密码
+# 配置可信内网段，避免内部设备反复验证
+# 当前：已包含常用内网、本机、链路本地地址
+
+skip-auth-prefixes:
+  - "::1/128"          # IPv6 本机回环 (类似 127.0.0.1)
+  - "fc00::/7"         # IPv6 内网唯一本地地址
+  - "fd00::/8"         # IPv6 私有网段
+  - "fe80::/10"        # IPv6 链路本地地址
+  - "10.0.0.0/8"            # 内网私有网段 A
+  - "100.64.0.0/10"      # 运营商级 NAT 网段
+  - "127.0.0.0/8"           # IPv4 本机回环
+  - "169.254.0.0/16"      # IPv4 链路本地地址（APIPA），DHCP 失败时自动分配，仅用于同链路内通信，不可路由到公网
+  - "172.16.0.0/12"         # 内网私有网段 B
+  - "192.168.0.0/16"        # 家庭/内网私有网段 C
+  - "198.18.0.0/16"           # 网络测试保留网段
+  - "224.0.0.0/4"               # IPv4 组播地址段
+
+
+
+keep-alive-interval: 15
+
+# TCP Keep Alive 包发送间隔每15秒发送一次保活探测包
+# 作用维持TCP连接活跃，避免被路由/防火墙断开；间隔越小连接越稳，耗电越高，移动设备建议15-30秒
+
+keep-alive-idle: 15
+
+# TCP Keep Alive 最大空闲时间：连接空闲15秒后开始发送保活包
+# 作用：仅空闲超阈值才触发保活，减少无效探测，降低耗电；与interval配合，空闲久才保活
+
+disable-keep-alive: false
+
+# 禁用 TCP Keep Alive。 开启为 false（开启），Android系统强制为 true（禁用）
+# 作用 Android禁用后完全不发保活包，大幅省电，但可能导致空闲连接被断开；非Android设备保持false兼顾稳定
+
+
+
+# 写入需要权限
+
+ntp:
+  enable: true                         # 开启 NTP 网络时间同步功能
+  write-to-system: false        # 没有权限的不能改为 true为修改  将同步后的时间写入系统（校准系统时间）
+  server: time.apple.com
+  port: 123                             # NTP 协议默认端口（固定 123）
+  interval: 30                        # 同步间隔：每 30 分钟校准一次时间
+
+# 地址ntp.ntsc.ac.cn国家授时中心 备用cn.ntp.org.cn  time.apple.com   NTP 时间服务器地址苹果官方时间服务器
+
+
+
+
+# === 🌏 外部控制面板 ====================
+
+# 一、在线面板（直接用远程地址）
+# external-controller: "0.0.0.0:9090"
+# secret: "TGfuchenyouzaibot"
+# external-ui-url: "https://metacubexd.pages.dev"
+
+# 二、本地面板（本地文件夹加载）
+# external-controller: "0.0.0.0:9090"
+# secret: "TGfuchenyouzaibot"
+# external-ui: "ui"
+
+# 三、在线下载本地
+# external-controller: "0.0.0.0:9090"
+# secret: "TGfuchenyouzaibot"
+# external-ui: "ui"
+# external-ui-url: "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip"
+# external-ui-url: "https://github.com/fuchenyouzai/mihomo-ui/raw/refs/heads/main/mihomo-ui.zip"
+
+
+# ===  📂  配置持久化（Profile）配置
+ 
+# 作用：控制节点选择、Fake-IP 映射的持久化，影响重启后配置状态。
+
+profile:
+  store-selected: true
+  # 用途：保存节点/策略组的手动选择记录
+  # 可选值：true / false
+  # 注意事项：false（推荐），避免重启后策略混乱；true 易导致配置错乱
+
+  store-fake-ip: true
+  # 用途：持久化 Fake-IP 映射表，重启后保留
+  # 可选值：true / false
+
+
+# ========== 进程跳过（指定 APP 绕过 TUN） ==========
+# 用途：Android 专用，指定进程/APP 完全绕过 TUN，不走代理
+# 注意：必须顶格写，不能缩进
+# skip-process:
+#   - "com.fongmi.android.tv"
+
+
+
+
+
+
+
+
+# === Tun 虚拟网口设置 ====================
+
+# 系统级虚拟网卡，接管全局流量，实现无需手动配置的全局代理
+tun:
+  # ========== 一、基础核心配置 ==========
+  enable: true
+  # 用途：TUN 总开关
+  # 可选值：true / false
+  # 用法：true=接管系统全部流量（全局代理）；false=关闭 TUN
+  # 注意：开启后所有流量自动走代理规则
+
+  stack: "mixed"
+  # 用途：网络栈类型，决定性能与兼容性
+  # 可选值：
+  #   system  = 系统内核栈（性能最好、最稳定，日常推荐）
+  #   gvisor  = 用户态栈（兼容性最强，适合游戏、UDP、特殊软件）
+  #   mixed   = 混合栈（TCP用system、UDP用gvisor，兼顾性能与兼容）
+
+  mtu: 1420
+  # 用途：最大传输单元
+  # 建议范围：1400–1500
+  # 注意：过大易丢包，过小降速
+
+  # ========== 二、DNS 防泄漏配置 ==========
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  # 用途：强制劫持所有 DNS 请求，防止 DNS 泄露
+  # 说明：劫持 UDP/TCP 53 端口，确保 DNS 走代理
+
+  # ========== 三、自动路由与网卡适配 ==========
+  auto-detect-interface: true
+  # 用途：自动检测当前网卡
+  # 用法：true=自动适配 WiFi/有线切换，无需手动配置
+
+  auto-route: true
+  # 用途：自动配置系统路由
+  # 用法：true=自动管理流量转发，无需手动改路由表
+
+  auto-redirect: true
+  # 用途：Linux 专用，自动配置 iptables 重定向 TCP
+  # 用法：true=路由器环境正常工作；false=关闭
+
+  # ========== 四、Linux 高级优化（默认注释禁用） ==========
+  # gso: false
+  # 用途：Linux 专用，通用分段卸载，提升大流量吞吐
+
+  # gso-max-size: 65536
+  # 用途：GSO 最大包大小，配合 gso 使用
+
+  # strict-route: true
+  # 用途：强制所有流量走 TUN
+  # 注意：开启会导致局域网设备无法互通，非纯净需求禁用
+
+  # disable-icmp-forwarding: true
+  # 用途：禁用 ICMP 转发
+  # 注意：开启会导致 ping 延迟不准，不建议启用
+
+  # ========== 五、路由规则集（Linux + nftables 专用） ==========
+#  route-address-set:
+#    - "ruleset-1"
+#    - "ruleset-2"
+  # 用途：强制走代理的规则集
+  # 说明：匹配的 IP 走 TUN；不匹配直连
+
+#  route-exclude-address-set:
+#    - "ruleset-3"
+#    - "ruleset-4"
+  # 用途：直连不走代理的规则集
+  # 说明：匹配的 IP 绕过 TUN，用于局域网互通
+
+  # ========== 六、手动自定义路由 ==========
+  route-address:
+    - "0.0.0.0/1"
+    - "128.0.0.0/1"
+    - "::/1"
+    - "8000::/1"
+  # 用途：手动指定全局路由网段，覆盖全部 IPv4+IPv6
+  # 说明：替代自动路由，实现完整接管
+#  旧版路由写法inet4-route-address和:inet6-route-address:
+
+# ========== 七、旧版/高级/Android 限制
+
+## ② 通用高级选项
+  # endpoint-independent-nat: false
+  # 用途：独立端点 NAT，按需启用
+
+## ③ 网卡接口限制
+  # include-interface:
+  #   - "lan0"
+  # 用途：仅指定网卡走 TUN
+
+  # exclude-interface:
+  #   - "lan1"
+  # 用途：排除指定网卡，不走 TUN
+
+## ④ Linux 专用（UID 限制）
+  # include-uid:
+  #   - 0
+  # 用途：Linux 指定用户 UID 走 TUN
+
+  # include-uid-range:
+  #   - "1000:9999"
+  # 用途：Linux 指定用户 UID 范围走 TUN
+
+  # exclude-uid:
+  #   - 1000
+  # 用途：Linux 排除用户 UID，不走 TUN
+
+  # exclude-uid-range:
+  #   - "1000:9999"
+  # 用途：Linux 排除用户 UID 范围，不走 TUN
+
+## ⑤ Android 专用（用户/APP 限制）
+  # include-android-user:
+  #   - 0
+  #   - 10
+  # 用途：Android 指定用户走 TUN
+
+  # include-package:
+  #   - "com.android.chrome"
+  # 用途：Android APP 白名单，仅列表内 APP 走 TUN
+
+#  exclude-package:
+#    - "com.fongmi.android.tv"
+  # 用途：Android APP 黑名单，列表内 APP 不走 TUN
+
+
+
+
+# === 🔍 流量嗅探（Sniffer）核心配置 ====================
+
+# 作用：自动解析 IP 流量为真实域名
+# 解决 DNS 污染、纯 IP 分流不准、APP 抓不到域名 问题，
+# 让分流按真实域名走，更精准。
+
+sniffer:
+  # ========== 基础核心开关 ==========
+  enable: true
+  # 用途：总开关，启用流量嗅探功能
+  # 可选值：true / false
+  # 用法：true=开启（推荐），false=关闭所有嗅探功能
+
+  # ========== 强制嗅探策略 ==========
+  force-dns-mapping: true
+  # 用途：强制对 redir-host 模式（Tun/Redir/TProxy）的流量进行嗅探，覆盖 Mapping 表
+  # 为什么用：透明代理下只能拿到 IP，靠 Mapping 猜域名易不准；强制嗅探用 TLS/HTTP 真实域名分流
+  # 可选值：true / false
+  # 注意事项：必开！解决 DNS 污染、分流不准；关闭会导致 IP 分流错误
+
+  parse-pure-IP: false
+  # 用途：对只有 IP、无域名的流量强制嗅探，还原真实域名
+  # 为什么用：很多 APP 只发 IP 请求，嗅探后才能按域名分流
+  # 可选值：true / false
+  # 注意事项：日常推荐 true；玩游戏/内网直连时可关，避免误判或轻微延迟
+
+  override-destination: false
+  # 用途：用嗅探到的真实域名，强制覆盖原目标 IP
+  # 为什么用：分流100%按真实域名走，彻底防 DNS 污染
+  # 可选值：true / false
+  # 注意事项：推荐 true；玩游戏/内网设备访问时关，避免连接异常或破坏直连
+
+  # ========== 协议嗅探精细配置 ==========
+  sniff:
+    # QUIC 协议（HTTP/3，用于高速传输/部分 APP）
+    QUIC:
+      ports: [443, 8443]
+      # 用途：指定嗅探 QUIC 协议的端口
+      # 可选值：端口号/端口范围（数组）
+      # 说明：QUIC 常用 443/8443 端口，与 TLS 一致
+
+    # TLS 协议（HTTPS 加密流量，主流网站/APP）
+    TLS:
+      ports: [443, 8443]
+      # 用途：指定嗅探 TLS 加密流量的端口
+      # 可选值：端口号/端口范围（数组）
+      # 说明：覆盖 99% 加密网站/APP 流量，必配
+
+    # HTTP 协议（未加密流量）
+    HTTP:
+      ports: [80, 8080-8880]
+      # 用途：指定嗅探 HTTP 未加密流量的端口
+      # 可选值：端口号/端口范围（数组）
+      # 说明：80 为 HTTP 默认端口，8080-8880 覆盖常见代理/服务端口
+      override-destination: true
+      # 用途：HTTP 流量强制用真实域名覆盖目标
+      # 可选值：true / false
+      # 说明：HTTP 明文流量必开，确保分流精准
+
+
+
+  # ========== 强制嗅探域名列表（高污染/纯 IP 场景） ==========
+  force-domain:
+    - "+.v2ex.com"          # 用途：V2EX 高 DNS 污染，强制嗅探保稳定
+    - "+.twitter.com"       # 用途：推特流量，纯 IP 多，强制嗅探
+    - "+.youtube.com"       # 用途：YouTube 视频/API，纯 IP 多，强制嗅探
+    - "+.github.com"        # 用途：GitHub 高污染，强制嗅探保访问
+    - "+.google.com"        # 用途：谷歌核心服务，防污染/纯 IP 分流
+    - "+.googlevideo.com"   # 用途：YouTube 视频流，纯 IP 多，强制嗅探
+    - "+.googleapis.cn"     # 用途：谷歌 API 服务，精准分流
+    - "+.facebook.com"      # 用途：脸书流量，强制嗅探防污染
+    - "+.githubassets.com"  # 用途：GitHub 静态资源，纯 IP 多，强制嗅探
+    - "+.cloudflare.com"    # 用途：Cloudflare 服务，高可用/纯 IP 分流
+    - "+.cloudflare-dns.com"# 用途：Cloudflare DNS，强制嗅探保解析
+    - "+.googleadservices.com" # 用途：谷歌广告服务，精准分流
+    - "+.googlesyndication.com" # 用途：谷歌广告网络，强制嗅探
+    - "+.doubleclick.net"   # 用途：谷歌广告组件，纯 IP 多，强制嗅探
+    - "+.ads.youtube.com"   # 用途：YouTube 广告，强制嗅探
+    - "+.adservice.google.com" # 用途：谷歌广告服务，精准分流
+
+  # 用法说明："+.域名" = 匹配该域名及所有子域名，强制嗅探不按 IP 分流
+
+
+
+
+  # ========== 嗅探跳过规则（来源/目标/域名） ==========
+  # 作用：避免嗅探内网/本地流量，保证内网设备/服务正常访问，不被干扰
+
+  # 跳过来源 IP 嗅探（流量从这些 IP 来，不嗅探）
+  skip-src-address:
+    - "192.168.0.3/32"    # 用途：指定内网设备（如 NAS/游戏机）流量不嗅探
+    - "0.0.0.0/8"         # 用途：保留地址段，不嗅探
+    - "10.0.0.0/8"        # 用途：内网私有地址段，不嗅探
+    - "100.64.0.0/10"     # 用途：运营商内网地址段，不嗅探
+    - "127.0.0.0/8"       # 用途：本地回环地址，不嗅探
+    - "169.254.0.0/16"    # 用途：自动分配内网地址，不嗅探
+    - "172.16.0.0/12"     # 用途：内网私有地址段，不嗅探
+    - "192.168.0.0/16"    # 用途：常用内网地址段，不嗅探
+    - "192.0.0.0/24"      # 用途：保留地址段，不嗅探
+    - "192.0.2.0/24"      # 用途：测试地址段，不嗅探
+    - "198.18.0.0/15"     # 用途：保留测试地址段，不嗅探
+    - "198.51.100.0/24"   # 用途：保留地址段，不嗅探
+    - "203.0.113.0/24"    # 用途：测试地址段，不嗅探
+    - "224.0.0.0/4"       # 用途：组播地址段，不嗅探
+    - "240.0.0.0/4"       # 用途：保留地址段，不嗅探
+    - "::1/128"           # 用途：IPv6 本地回环，不嗅探
+    - "fc00::/7"          # 用途：IPv6 内网地址段，不嗅探
+    - "fd00::/8"          # 用途：IPv6 私有地址段，不嗅探
+    - "fe80::/10"         # 用途：IPv6 链路本地地址，不嗅探
+    - "192.168.3.1/32"    # 用途：内网设备 IP，不嗅探
+    - "192.168.1.1/32"    # 用途：路由器网关 IP，不嗅探
+    - "10.0.0.1/32"       # 用途：内网网关 IP，不嗅探
+    - "fe80::5221:ecff:fe8d:1b27/128" # 用途：IPv6 内网设备，不嗅探
+
+  # 跳过目标 IP 嗅探（访问这些 IP，不嗅探）
+  skip-dst-address:
+    - "192.168.0.3/32"    # 用途：访问内网设备（如打印机/NAS）不嗅探
+    - "0.0.0.0/8"         # 用途：保留地址，不嗅探
+    - "10.0.0.0/8"        # 用途：内网地址，不嗅探
+    - "100.64.0.0/10"     # 用途：运营商内网，不嗅探
+    - "127.0.0.0/8"       # 用途：本地回环，不嗅探
+    - "169.254.0.0/16"    # 用途：自动分配内网，不嗅探
+    - "172.16.0.0/12"     # 用途：内网地址，不嗅探
+    - "192.168.0.0/16"    # 用途：常用内网，不嗅探
+    - "192.0.0.0/24"      # 用途：保留地址，不嗅探
+    - "192.0.2.0/24"      # 用途：测试地址，不嗅探
+    - "198.18.0.0/15"     # 用途：测试地址，不嗅探
+    - "198.51.100.0/24"   # 用途：保留地址，不嗅探
+    - "203.0.113.0/24"    # 用途：测试地址，不嗅探
+    - "224.0.0.0/4"       # 用途：组播地址，不嗅探
+    - "240.0.0.0/4"       # 用途：保留地址，不嗅探
+    - "::1/128"           # 用途：IPv6 本地回环，不嗅探
+    - "fc00::/7"          # 用途：IPv6 内网，不嗅探
+    - "fd00::/8"          # 用途：IPv6 私有地址，不嗅探
+    - "fe80::/10"         # 用途：IPv6 链路本地，不嗅探
+    - "192.168.3.1/32"    # 用途：内网设备 IP，不嗅探
+    - "192.168.1.1/32"    # 用途：路由器网关，不嗅探
+    - "10.0.0.1/32"       # 用途：内网网关，不嗅探
+    - "fe80::5221:ecff:fe8d:1b27/128" # 用途：IPv6 内网设备，不嗅探
+
+  # 跳过域名嗅探（这些域名不嗅探，保基础功能）
+  skip-domain:
+    - "+.push.apple.com"  # 用途：苹果推送服务，不嗅探保通知
+    - "+.msftncsi.com"    # 用途：Windows 网络检测，不嗅探保网络判断
+    - "msftconnecttest.com" # 用途：Windows 网络登录检测，不嗅探
+    - "+.lan"            # 用途：局域网域名（路由器/NAS），不嗅探保直连
+    - "+.local"          # 用途：局域网发现（Bonjour），不嗅探
+    - "+.localdomain"    # 用途：本地域后缀，不嗅探保设备识别
+    - "localhost.*"       # 用途：本地服务域名，不嗅探保服务正常
+    - "+.home.arpa"      # 用途：家庭网络反向解析，不嗅探
+    - "+.in-addr.arpa"   # 用途：IPv4 反向解析，不嗅探
+    - "+.ip6.arpa"       # 用途：IPv6 反向解析，不嗅探
+    - "+.android.com"    # 用途：安卓服务，不嗅探保功能
+    - "+.market.xiaomi.com" # 用途：小米应用商店，不嗅探保更新
+    - "localhost.ptlogin2.qq.com" # 用途：QQ 本地登录，不嗅探保登录
+    - "localhost.sec.qq.com"    # 用途：QQ 本地安全验证，不嗅探
+    - "localhost.work.weixin.qq.com" # 用途：企业微信本地服务，不嗅探
+    - "time.*.com"       # 用途：商业时间同步，不嗅探保时间校准
+    - "time.*.gov"       # 用途：政府时间同步，不嗅探
+    - "time.aliyun.com"  # 用途：阿里云时间服务器，不嗅探
+    - "time.tencent.com" # 用途：腾讯时间服务器，不嗅探
+    - "pool.ntp.org"     # 用途：全球时间同步，不嗅探
+    - "ntp.*.com"        # 用途：商业时间同步，不嗅探
+    - "ntp.*.gov"        # 用途：政府时间同步，不嗅探
+    - "ntp.aliyun.com"   # 用途：阿里云时间，不嗅探
+    - "ntp.tencent.com"  # 用途：腾讯时间，不嗅探
+    - "ppvod011.blbtgg.com"    # 文采  真烦人
+    - "+.blbtgg.com"
+    - "ppvod01.kqgfbs.com"    # 文采  真烦人
+    - "+.kqgfbs.com"
+
+
+
+# ===🚪 端口转发（Tunnels）配置
+ 
+# 作用：在本地开启端口，转发到远程服务器端口并指定代理/直连，适用于 DNS 转发、数据库代理、游戏端口转发 等场景。
+tunnels:
+  # 示例 1：TCP+UDP 转发（DNS 代理）
+  - "tcp/udp,127.0.0.1:9978,114.114.114.114:53,DIRECT"
+  # 用途：本地 6553 端口 → 114.114.114.114:53（DNS），走直连
+  # 用法：程序连 127.0.0.1:6553 做 DNS，即走此转发
+  # 格式说明：协议,本地地址:端口,目标地址:端口,代理/DIRECT
+
+  # 示例 2：TCP 转发（MySQL 数据库）
+  # - "tcp,127.0.0.1:6666,rds.mysql.com:3306,DIRECT"
+  # 用途：本地 6666 端口 → 远程 MySQL 3306 端口，走直连
+  # 用法：程序连 127.0.0.1:6666 即连远程数据库
+
+  # 示例 3：多行完整配置（推荐，更清晰）
+  # - network: ["tcp", "udp"]
+  #   address: "127.0.0.1:7777"
+  #   target: "target.com:8080"
+  #   proxy: "PROXY_GROUP"
+  # 用途：本地 7777 端口 → 远程 target.com:8080，走指定代理组
+  # 可选值：
+  #   network: ["tcp"] / ["udp"] / ["tcp", "udp"]
+  #   address: 本地监听地址:端口（如 127.0.0.1:端口 仅本地访问，0.0.0.0:端口 外网访问）
+  #   target: 远程目标地址:端口
+  #   proxy: 代理组名 / "DIRECT"（直连）
+
+
+
+
+
+
+
+
+# DNS污染又称域名服务器缓存污染或DNS欺骗，
+# 是指通过篡改域名解析结果，
+# 将用户导向错误IP地址的攻击或管控手段。
+# 
+# DNS的作用是将域名转换为对应的IP地址，
+# 以便浏览器能找到目标服务器。
+# 而DNS污染会破坏这一过程，
+# 使域名无法解析到真实服务器地址。
+# 例如用户访问某网站，
+# 因DNS污染可能被导向去
+# 另一个网站或钓鱼网站的IP地址。
+# 
+# 其实现方式主要有伪造DNS响应、中间人攻击、本地劫持等。DNS污染可能导致正常服务中断、用户隐私泄露、遭遇网络钓鱼等问题。
+# 用户可通过更换DNS解析服务器、使用加密DNS等方式来应对DNS污染。
+
+
+
+
+# 悠哉DNS设置
+dns:
+  enable: true # 启用DNS接管系统和监听。接管后系统/应用的 DNS 请求将由 代理 处理。 启用 DNS 接管，代理将处理所有相关 DNS 请求，实现自定义解析策略。值为false时不启动。
+  listen: '0.0.0.0:1053' # 监听1053 表示代理自身会在本地 1053 端口启动一个 DNS 服务，用于处理被劫持过来的 DNS 请求
+  ipv6: true # 控制 DNS 是否解析并返回 IPv6(AAAA) 记录。 false  会直接丢弃 AAAA 记录，不返回 IPv6 地址。
+  cache-algorithm: 'arc' # DNS缓存算法，指定 DNS 解析结果的缓存管理算法，影响缓存命中率和资源占用）。可选值：arc、lru、fifo 等。当前值：arc（悠哉定义：使用 Adaptive Replacement Cache 算法，自适应结合 LRU（最近最少使用）和 LFU（最不常用）特性，根据访问模式动态调整缓存，提升命中率，适配复杂网络场景）Adaptive Replacement Cache 是全称，DNS 缓存算法用 ARC（Adaptive Replacement Cache），比纯 LRU/FIFO 有更好适应性。。。。使用 ARC 缓存算法，是一种自适应的缓存替换算法，旨在结合最近最少使用（LRU）和最近最少使用（LFU）的优点，通过动态调整缓存中不同数据组的比例，提高缓存命中率。• 提升系统缓存效率，减少数据读取延迟 。广泛应用于操作系统、数据库、存储系统等场景中  。自动适应不同的访问模式，保证缓存性能的稳定性。简而言之，ARC通过智能的策略管理缓存内容，从而优化性能，更适应多变的访问态势。# 值为lru: Least Recently Used时是一种缓存替换算法，全称为“最近最少使用”。它的基本思想是：当缓存满了需要淘汰数据时，优先淘汰最长时间未被访问过的内容。这样能够保证经常使用的数据留在缓存中，提高命中率。用途： 在有限的内存空间中，缓存频繁访问的数据，减少访问延迟，提高系统性能。例如，网页浏览器缓存网页，数据库缓存查询结果，文件系统缓存等都常用 lru 算法。主要目标：保持“最近被访问过”的数据在缓存中。   适用场景：访问具有局部性的数据访问模式。   优点：实现简单，效果良好。  缺点：对于某些访问模式可能不够理想，比如周期性变化的数据可能频繁被淘汰。悠哉优化配置文件TG@fucgenyouzaibot
+  prefer-h3: true # 是Clash/Mihomo中控制 是否优先使用 HTTP/3 协议 进行 DNS 解析（特指 DoH/DoT 加密解析场景）的配置项，取值为  true  或  false 。简单说：- 设  true ：当 DNS 服务器（如 Cloudflare、Google）支持 HTTP/3 时，会优先用 HTTP/3 解析，比 HTTP/2/1.1 更快，有 0-RTT 连接 和 抗网络阻塞 优势），适合对延迟敏感的场景（如访问境外网站、国际服游戏）。- 设  false ：不主动优先用 HTTP/3，会默认用 HTTP/2 或 HTTP/1.1 解析，兼容性更强（避免部分老旧网络或服务器不支持 HTTP/3 导致的解析失败）。配置中已设  prefer-h3: true ，搭配支持 HTTP/3 的 DNS 服务器（如 Cloudflare 1.1.1.1、Google 8.8.8.8），能最大化 DNS 解析效率，无需修改。HTTP/3 偏好设置（悠哉定义：控制在使用 DoH（DNS over HTTPS）或 DoT（DNS over TLS）时，是否优先选择 HTTP/3 协议）可选值：true（偏好）、false（不偏好）当前值：true（悠哉定义：在目标 DNS 服务器支持 HTTP/3 时，优先使用该协议进行加密解析，利用其低延迟、抗阻塞特性；设为 false 则优先使用 HTTP/2 或 HTTP/1.1）
+  use-hosts: true  # 表示 启用自定义 hosts 规则功能，即 Clash/Mihomo 解析域名时，会优先参考你在当前配置文件中手动写的  hosts  映射（比如你自己定义的  baidu.com → 180.101.50.242 ），再去走 DNS 服务器解析。，简单说：这个开关控制“配置文件里的自定义 hosts 是否生效”。如果设为  false ，就算你在配置里写了  hosts  规则，也不会被使用，域名解析会直接跳过自定义 hosts 去查 DNS；设为  true ，自定义 hosts 才会优先生效，适合需要手动绑定特定域名和 IP 的场景（比如解决某些域名解析异常问题）。
+  use-system-hosts: false # 是 Clash/Mihomo 中控制，是否使用设备系统自带 hosts 文件，的配置项，核心作用是决定域名解析时是否参考系统本身的域名-IP映射规则，有  true  和  false  两种取值：， use-system-hosts: true ：解析域名时，会优先参考设备系统自带的 hosts 文件（比如电脑  C:\Windows\System32\drivers\etc\hosts 、手机  /system/etc/hosts ），系统 hosts 里写的“域名→IP”映射会生效。，use-system-hosts: false ：解析域名时，完全忽略设备系统的 hosts 文件，只按当前 Clash/Mihomo 配置里的 DNS 规则（如自定义 hosts、指定的 DNS 服务器）来解析。系统 hosts 启用
+  respect-rules: true
+# false时DNS 解析不会遵循分流规则rules中的域名分流规则。此时，无论规则中对某个域名配置了走 PROXY 还是 DIRECT，该域名的 DNS 解析流程都不会受这些规则影响，通常会按照工具默认的 DNS 解析逻辑（比如统一使用直连 DNS 或默认代理 DNS）进行解析。
+# true时DNS解析过程会遵循分流规则rules中配置的域名分流策略（如DOMAIN相关规则），即该域名的DNS解析会根据规则决定走代理（PROXY）解析流程还是直连（DIRECT）解析流程，而非让DNS服务器地址本身参与分流”
+
+# 1 解析 加密DNS 服务器 IP（前置DNS）1. default-nameserver：先拿到加密DNS的IP
+# 以下dns地址的用途是专门负责拿到，加密DNS服务器，的IP地址。它不负责普通网站，只负责让你能连上加密的DNS服务器。
+# 解析加密的dns服务器地址专用   仅用于解析DoH/DoT等加密DNS服务器的自身域名。如解析dns.alidns.com以获取阿里DoH服务器的IP，不处理普通网站域名解析。不参与普通域名（如百度、谷歌）的解析。
+  default-nameserver:
+    # 国内 DNS（优先用于解析加密DNS域名，确保基础连通性）
+    - '223.5.5.5'                  # 阿里云 DNS（国内顶级，稳定）
+    - '119.29.29.29'               # DNSPod DNS+（腾讯云，国内通用）
+    - '211.140.197.58'         # 中国移动大连 本地DNS（响应更快）
+    - '114.114.114.114'            # 114 DNS（通用兜底，兼容性强）
+    - '211.137.32.178'             # 中国移动辽宁 备用DNS
+    - '2400:3200::1'               # 阿里云 IPv6 DNS
+    - '2409:8014:2000::1'          # 中国移动大连 IPv6 DNS
+    - '2400:3200:baba::1'          # 阿里云 IPv6 备用
+    - '2409:8014:2000::2'          # 中国移动辽宁 IPv6 备用
+    # 备用 境外 DNS（用于解析 dns.google / cloudflare-dns.com 等加密DNS域名）
+    - '8.8.4.4'                    # Google IPv4 备用
+    - '1.0.0.1'                    # Cloudflare IPv4 备用
+    - '8.8.8.8'                    # Google IPv4 主DNS
+    - '1.1.1.1'                    # Cloudflare IPv4 主DNS
+    - '2001:4860:4860::8844'       # Google IPv6 备用
+    - '2001:4860:4860::8888'       # Google IPv6 主DNS
+    - '2606:4700:4700::1001'       # Cloudflare IPv6 备用
+    - '2606:4700:4700::1111'       # Cloudflare IPv6 主DNS
+
+
+
+
+# 2 代理节点自身域名解析 7. proxy-server-nameserver：解析代理节点自己
+# 加密优先（DoT/DoH）→ UDP 兜底
+# DoH = DNS over HTTPS 用 HTTPS 加密的 DNS   DoH 把 DNS 请求包在 HTTPS 加密里  别人看不到你查什么域名，也没法乱改结果
+  proxy-server-nameserver:
+    - 'https://dns.google/dns-query?timeout=2500'
+    - 'https://cloudflare-dns.com/dns-query?timeout=2500'
+
+
+# 3 域名分流解析规则（优先级最高）3. nameserver-policy：按域名分流（优先级最高）
+# 指定域名查询dns解析服务器，优先于 nameserver/fallback 查询 。
+# 给不同类型的域名，指定用不同的 DNS 去解析，实现“精准分流解析”。
+# 给不同域名分配合适DNS，国内→国内DoH局域网→本地DNS。。。 境外→自动走fallback
+
+  nameserver-policy:
+# 专门给局域网反向解析用，比如设备名、内网IP反查，只走本地DNS，不泄露到外网。
+    '.arpa': # 局域网反向解析专用，仅用于本地设备互访，防止局域网访问异常
+      - 'fe80::5221:ecff:fe8d:1b27' # 局域网 IPv6链路地址
+      - '192.168.3.1'      # 局域网 IPv4 链路地址
+      - '192.168.1.1'      # 局域网 IPv4 链路地址
+      - '10.0.0.1'
+# 所有国内网站（百度、抖音、淘宝、B站等）
+    'geosite:cn': # 国内域名专用
+      - '211.140.197.58'             # 中国移动大连 本地DNS（响应更快）
+      - '2409:8014:2000::1'          # 中国移动大连 IPv6 DNS
+      - 'https://dns.alidns.com/dns-query'    # 阿里云 DoH（国内稳定）
+      - '2400:3200::1'               # 阿里云 IPv6 DNS
+      - 'https://doh.pub/dns-query'           # 腾讯 DoH（国内稳定）
+      - '211.137.32.178'             # 中国移动辽宁 备用DNS
+      - '2409:8014:2000::2'          # 中国移动辽宁 IPv6 备用
+      - '2400:3200:baba::1'          # 阿里云 IPv6 备用
+
+# 私有域名、内网设备域名专用
+    'geosite:private': # 私有/局域网域名专用
+      - '211.140.197.58'              # 中国移动大连 本地DNS（响应更快）
+      - '2409:8014:2000::1'          # 中国移动大连 IPv6 DNS
+      - 'https://dns.alidns.com/dns-query'    # 阿里云 DoH（国内稳定）
+      - '2400:3200::1'               # 阿里云 IPv6 DNS
+      - 'https://doh.pub/dns-query'           # 腾讯 DoH（国内稳定）
+      - '211.137.32.178'             # 中国移动辽宁 备用DNS
+      - '2409:8014:2000::2'          # 中国移动辽宁 IPv6 备用
+      - '2400:3200:baba::1'          # 阿里云 IPv6 备用
+
+
+
+
+# 4 直连域名专用DNS（国内/局域网）2. direct-nameserver：国内直连最快
+# 本地移动 IPv4 → 国内备用 IPv4 → 本地 IPv6 → 国内 IPv6 → system
+# 默认域名服务器   专门给 直连域名用（国内百度、淘宝、抖音、B站、微信、局域网路由器、NAS、打印机）做 DNS 解析，不走代理、不污染、速度最快。分流里写的规则直连的域名都走这个值的解析
+  direct-nameserver:
+    - 'system'
+    - '211.140.197.58'               # 中国移动大连市 IPv4 DNS 域名 liaoning-chinamobile-dns.ln.chinamobile.com
+    - '223.5.5.5'                         # 阿里云DNS（国内顶级）
+    - '119.29.29.29'                    # DNSPod DNS+（国内顶级）
+    - '2409:8014:2000::1'          # 中国移动辽宁省大连市DNS
+    - '2400:3200::1'                    # 阿里云IPv6
+    - '211.137.32.178'                 # 中国移动辽宁省 IPv4 DNS
+    - '2409:8014:2000::2'           # 中国移动辽宁省ipv6DNS
+  direct-nameserver-follow-policy: false
+# 可选值true跟随。 当前值false（悠哉定义直连场景的 DNS 请求不跟随分流策略，仅固定使用 direct-nameserver 配置的 DNS 服务器，避免分流规则干扰直连解析）。该配置仅作用于，直连场景，（不使用代理时），表示直连网络下的DNS解析不跟随系统的分流策略（如VPN分流规则、域名分组策略等），仅固定使用  direct-nameserver  中配置的DNS
+
+
+
+
+
+# 5 全局兜底DNS（所有未匹配域名）4. nameserver：兜底所有没匹配的
+# 全局兜底 的DNS域名服务器地址 。nameserver-policy 、 direct-nameserver  没覆盖到的域名，全部走它没有特殊规则时，所有域名都用它解析，包括，国内域名，国外域名，未知域名，任何域名。
+  nameserver: 
+    # 1 DoT（最稳、抗劫持、延迟低）→ 放最前
+    - 'tls://dns.alidns.com:853'  
+    - 'tls://223.5.5.5:853'                  # 阿里云 DNS（TLS 加密）：加密传输 DNS 请求，防监听和篡改
+
+    # 2 DoH（国内主流、安全、兼容性好）
+    - 'https://dns.alidns.com/dns-query'  # 阿里 DoH 标准加密
+    - 'https://doh.pub/dns-query'         # 腾讯 DNSPod DoH
+    - 'https://223.5.5.5/dns-query'       # 阿里 IP 直连 DoH（备用）
+
+    # 3 通用国内 IPv6 DoH（官方、稳定）
+    - 'https://[2400:3200::1]/dns-query'       # 阿里云 IPv6 DoH
+    - 'https://[2400:3200:baba::1]/dns-query'   # 阿里云 IPv6 DoH
+
+    # 4 TCP 保底（加密通道，比纯UDP稳）
+    - 'tcp://223.5.5.5:53'              # 阿里云 TCP（首选保底）
+
+    # 5 大连/辽宁移动 IPv6（官方、最快、纯IP）
+    - '2409:8014:2000::1'               # 中国移动辽宁省大连市 IPv6 DNS
+    - '2409:8014:2000::2'               # 中国移动辽宁省 IPv6 DNS
+    # 6 最后：纯IPv4（大连/辽宁移动，不加密，仅极端情况兜底）
+    - '211.140.197.58'                 # 中国移动大连市 IPv4 DNS
+    - '211.137.32.178'                 # 中国移动辽宁省 IPv4 DNS
+
+# 顺序严格DoT 。DoH 。 IPv6 DoH 。TCP 。IPv6 。IPv4。最安全、最快、最稳
+
+
+
+
+
+
+# 6 回退 过滤器  污染过滤
+  fallback-filter:
+    geoip: true # 启用基于IP地域筛选，仅当 DNS 解析结果为“境外 IP”时，才使用 fallback 境外备用 DNS服务器解析。启用GeoIP判断：通过IP归属地筛选污染结果
+    geoip-code: 'CN' # 明确以中国 IP为基准，国内 IP 结果走 nameserver，境外 IP 结果走 fallback。当前值CN仅信任归属地为中国（CN）的 IP 结果，非 CN  IP 结果视为可能污染，触发备用 DNS服务器解析）
+    ipcidr: # 排除无效 IP。避免解析到“被篡改的假地址”作用：指定一批“无效/非公网 IP 段”，若 DNS 解析出的 IP 属于这些段，直接视为“无效结果”，触发备用dns服务器解析 fallback。。。排除特殊IP段：基于IP段判断（排除无效IP）。。这些IP段均为非公网/无效IP，解析到即视为污染限制特定的 IP 段。。。    原理部分污染 DNS会返回ipcidr中的内网/无效 IP， ipcidr 规则能，直接过滤掉这些假地址，避免设备连接无效 IP 导致网络卡顿触发fallback规则让其走正确的阳光大道。IP 段过滤（悠哉定义：指定无效/非公网 IP 段，若 DNS 解析结果属于这些 IP 段，则视为无效结果，触发备用 DNS 重新解析）配置格式：数组形式，填写 CIDR 格式的 IP 段。当前值：[0.0.0.0/8, ..., fe80::/10]（悠哉定义：过滤内网、回环、多播等非公网/无效 IP 段，避免设备连接无效 IP 导致网络异常）
+      - '0.0.0.0/8'                   # 特殊用途IP（如默认路由，无实际服务）
+      - '10.0.0.0/8'                 # 企业/校园内网IP（如10.1.1.1，非公网）
+      - '100.64.0.0/10'           # 用于Carrier-Grade NAT（大规模网络地址转换），由移动或ISP内部使用。（CGNAT 中心地址）
+      - '127.0.0.0/8'                # 本机回环IP（如127.0.0.1，仅本机通信）
+      - '169.254.0.0/16'          # 设备直连临时IP（如两台电脑直连，非公网）
+      - '172.16.0.0/12'            # 企业内网IP（如172.16.1.1，非公网）
+      - '192.168.0.0/16'          # 家庭内网IP（如192.168.1.100，非公网）
+      - '192.0.0.0/24'              # IETF 等保留
+      - '192.0.2.0/24'              # TEST-NET-1
+      - '198.18.0.0/15'            # 网络设备benchmark / testing
+      - '198.51.100.0/24'        # TEST-NET-2
+      - '203.0.113.0/24'          # TEST-NET 3
+      - '224.0.0.0/4'                 # 多播IP（用于视频会议，非单播公网IP）
+      - '240.0.0.0/4'                 # 未分配公网IP段（解析到即无效），表示IPv4地址范围从224.0.0.0到239.255.255.255涵盖了IPv4中的多播地址范围，该范围用于多播通信，不是普通的单播地址。多播地址范围，IPv4多播通信使用。这个范围的地址多数用于多点传送，适用于特定的网络应用，比如视频会议、多媒体流等。 # 并且IP地址不在240.0.0.0/4的范围内；才会应用这个备用的过滤策略。配置项表示当主要的过滤规则无法匹配时，使用的备用过滤策略。# youzai:TG@fucgenyouzaibot# 悠哉优化配置文件youzai:TG@fucgenyouzaibot
+      - '::1/128'                        # ipv6本机。IPv6的本地回环地址（loopback address）。类似IPv4的127.0.0.1，用于本机通信。
+      - 'fc00::/7'                       # ipv6内网。IPv6的Unique Local Addresses (ULA)，类似IPv4的私有地址，用于内部通信，不在公网路由。
+      - 'fd00::/8'                      # IPv6的ULA的范围之一专用于私有网络，通常由组织自行分配
+      - 'fe80::/10'                    # IPv6链路本地地址。  
+    geosite: # GeoSite过滤（悠哉定义：通过内置 GeoSite 域名库匹配 DNS 请求域名，若域名属于指定分类判定为污染，则触发 境外 备用 DNS 服务器解析。配置格式：数组形式，填写 GeoSite 分类标识。当前值：[gfw]（悠哉定义：匹配内置“gfw”分类的域名（即需境外访问的域名），这类域名的解析请求直接触发备用 DNS，确保解析有效）
+      - 'gfw' # 使用GFW防火长城相关的规则，按域名分类过滤，精准匹配境外网站，作用：调用 Clash 内置的“域名分类库”，直接匹配某类特定域名，这类域名的解析结果会强制触发 备用dns服务器fallback。     # GeoSite "gfw" 分类（悠哉定义：包含常见需境外访问的域名，如 YouTube、Facebook 等，这类域名解析需走备用 DNS）。引用软件内置含所有境外访问的域名，GFW域名集覆盖99%需境外解析的域名，直接调用Clash内置的「GFW域名库」（含YouTube、Facebook等被屏蔽域名），无需手动列直接引用GFW域名集，覆盖所有需境外解析的域名（无需手动列）个闲着domain有些多余？悠哉认为并非如此就像我上次引用的那个广告规则全球拦截应用净化就是不准确的导致使用软件或网站异常严重至不能使用。   
+    domain: # 域名过滤（悠哉定义：手动指定需触发备用 DNS 的域名，domain最好只列出补充域（例如 CDN / 广告子域），不要重复 geosite 列表。若 DNS 请求域名匹配，则触发备用 DNS 解析，补充 GeoSite 覆盖不到的场景）配置格式：数组形式，填写域名（支持通配符“+.”匹配子域名）手动指定的漏网的特殊域名（如 +.youtube.com），直接按“可能被污染”处理，触发备用解析。 作用是强制让它们触发，境外备用解析（fallback），而非使用国内 DNS 解析。。4手动补充特殊域名：基于具体域名判断（自定义特殊域名）。覆盖GeoIP/GeoSite可能遗漏的境外域名  指定域名列表,允许访问以下网站
+      - '+.google.com'                               # Google 主域名及子域名（悠哉定义：通配符匹配所有 Google 子域名，解析需走备用 DNS）作用手动添加单个/一类特殊域名，这些域名的解析结果会触发 fallback，补充上述 3 个规则覆盖不到的场景。
+      - '+.googlevideo.com'                      # Google 视频域名及子域名（悠哉定义：YouTube 视频资源域名，解析需走备用 DNS） +.表示“匹配该域名及其所有子域名”，比如 +.githubassets.com 会匹配 a.githubassets.com、b.githubassets.com 等；
+      - '+.googleapis.cn'                            # 谷歌中国 API 域名及子域名（悠哉定义：部分功能需境外解析，需走备用 DNS）
+      - '+.facebook.com'                            # Facebook 域名及子域名（悠哉定义：境外社交平台，解析需走备用 DNS）
+      - '+.youtube.com'                              # YouTube 域名及子域名（悠哉定义：境外视频平台，解析需走备用 DNS）
+      - '+.githubassets.com'                      # GitHub 静态资源域名及子域名（悠哉定义：部分场景解析异常，需走备用 DNS）GitHub静态资源域名（偶尔解析异常）
+      - 'googleadservices.com'                    # Google 广告域名（悠哉定义：境外广告服务相关域名，解析需走备用 DNS 以确保有效性）
+      - 'googlesyndication.com'                  # Google 广告联盟域名（悠哉定义：承载 Google 广告分发的域名，需通过备用 DNS 解析）
+      - 'adservice.google.com'                     # Google 广告服务域名（悠哉定义：Google 广告核心服务域名，解析需走备用 DNS）
+      - 'doubleclick.net'                               # Google 双击广告域名（悠哉定义：Google 广告投放核心域名，解析需走备用 DNS）谷歌广告域名（需境外解析）
+      - 'ads.youtube.com'                            # YouTube 广告域名（悠哉定义：YouTube 平台广告服务域名，解析需走备用 DNS）
+
+
+# 增强模式
+
+# 模式的核心是 代理工具clash mate 内部映射  ip
+
+# 工作流程可以这样理解
+
+# 当你访问某个域名 比如  google.com  时，Clash 的 DNS 服务会返回一个假 IP 比如 198.18.0.1 给你的  设备或应用或app或浏览器
+
+# 你的设备应用，会误以为这个假 IP 就是  google.com  的真实地址，于是向这个假 IP 发送网络请求。
+
+# 此时 Clash 会拦截这个发往假 IP 的请求，通过内部维护的 假 IP-域名 映射表，知道这个请求实际是要访问google.com
+
+# Clash 通过代理的 DNS 服务解析这个真实域名，得到它的真实 IP，最后用这个真实 IP 与目标服务器建立连接。会用  google.com  对应的真实 域名的 IP 与目标服务器建立连接，替你完成数据传输，整个过程中目标服务器只收到来自真实 IP 的请求，完全不知道假 IP 的存在。
+
+# 简单说，假 IP 只在你的设备和 Clash 之间管用，是 Clash 用来接管请求的 中间标记 ，不会影响最终与目标服务器的正常通信。
+
+# 简单说，就是代理工具在本地生成假 IP 并返回给设备/应用，同时自己悄悄记下 假 IP 对应哪个真实域名 。当设备/应用向假 IP 发请求时，代理会通过这个内部映射关系，找到真实域名对应的真实 IP，再用真实 IP 去连接目标服务器。整个映射和转换过程都在代理内部完成，设备/应用和目标服务器都感知不到假 IP 的存在，只负责各自的 表面操作 。
+
+# 可选值
+# fake-ip（伪装 IP 模式）
+# redir-host（真实 IP 重定向模式）
+
+# 当前值 fake-ip 所有域名解析均返回 198.18.0.0/16 段的“伪装 IP”，代理 内部 映射真实 IP，可隐藏真实 IP
+
+# 伪装 IP 过滤模式
+# blacklist （黑名单）模式，即  fake-ip-filter  列表中的域名不使用伪装 IP，直接返回真实 IP；其他域名正常用伪装 IP。
+
+# 可选值：blacklist（黑名单模式）
+# whitelist（白名单模式）
+# 当前值：blacklist
+
+# 例外列表数组 fake-ip-filter
+# 配置格式 数组形式，填写域名（支持通配符“*.”匹配子域名）
+
+
+
+
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "+.msftncsi.com"                   # Windows 网络检测域名（悠哉定义：Windows 系统判断网络连通性的核心域名，需真实 IP 解析）Windows 系统的“网络连通性检测”域名，用真实 IP 才能正常判断网络是否可用；
+    - "msftconnecttest.com"         # Windows 连接检测域名（悠哉定义：Windows 系统检测网络是否需要登录（如酒店 WiFi）的域名，需真实 IP）Windows 系统的“网络连通性检测”域名，用真实 IP 才能正常判断网络是否可用；
+    - "+.lan"                                   # 局域网设备域名（悠哉定义：匹配所有以“.lan”结尾的局域网域名，如路由器、NAS 等，需真实 IP 访问）局域网设备（如路由器、NAS），需真实 IP 才能访问；过滤规则,排除所有以.lan局域网结尾的域名,不应用伪IP。
+    - "+.local"                              # 本地发现域名（悠哉定义：用于设备局域网自动发现（如 Bonjour 协议）的域名，需真实 IP 解析）常用于局域网中的设备自动发现，特别是在Bonjour或mDNS协议中。
+    - "+.localdomain"                     # 本地域后缀域名（悠哉定义：常见局域网设备的域名后缀，需真实 IP 解析以确保访问）通常作为本地域名的后缀，用于局域网内部的设备识别
+    - "localhost.*"                         # 本地服务域名（悠哉定义：匹配以“localhost.”开头的本地服务域名，如 QQ、企业微信本地服务，需真实 IP）本地服务域名（如 QQ 登录、企业微信本地服务），用真实 IP 避免登录/服务失效。 
+    - "+.home.arpa"                       # 家庭网络反向解析域名（悠哉定义：IETF 定义的家庭网络反向解析域名，需真实 IP 确保设备识别）用于家庭网络的反向域名解析，由IETF定义，确保家庭网络中的设备可以安全地识别。
+    - "+.in-addr.arpa"                     # IPv4 反向解析域名（悠哉定义：用于 IPv4 地址反向解析为域名的特殊域名，需真实 IP 解析）
+    - "+.ip6.arpa"                            # IPv6 反向解析域名（悠哉定义：用于 IPv6 地址反向解析为域名的特殊域名，需真实 IP 解析）
+    - "+.android.com"
+    - "+.market.xiaomi.com"               # 小米应用商店相关域名：指定真实 IP 解析，保障小米设备应用下载/更新正常
+    - "localhost.ptlogin2.qq.com"             # QQ 本地登录域名（悠哉定义：QQ 客户端本地登录验证的域名，需真实 IP 避免登录失败）
+    - "localhost.sec.qq.com"                  # QQ 本地安全域名（悠哉定义：QQ 客户端本地安全验证的域名，需真实 IP 确保安全功能）
+    - "localhost.work.weixin.qq.com"          # 企业微信本地服务域名（悠哉定义：企业微信本地服务通信的域名，需真实 IP 避免功能异常）
+    - "time.*.com"                              # 商业时间同步域名（悠哉定义：匹配商业机构的时间同步服务器域名，需真实 IP 确保时间校准准确）
+    - "time.*.gov"                            # 政府时间同步域名（悠哉定义：匹配政府机构的时间同步服务器域名，需真实 IP 确保时间校准准确）时间同步服务器，需真实 IP 确保时间校准准确；
+    - "time.aliyun.com"               # 国内时间服务器（需真实IP）
+    - "time.tencent.com"           # 国内时间服务器（需真实IP）
+    - "pool.ntp.org"                         # NTP 公共时间池域名（悠哉定义：全球公共 NTP 时间同步池域名，需真实 IP 确保时间同步）全球NTP池（保留，部分节点国内可直连）  
+    - "ppvod011.blbtgg.com"    # 文采  真烦人
+    - "+.blbtgg.com"
+    - "ppvod01.kqgfbs.com"    # 文采  真烦人
+    - "+.kqgfbs.com"
+
+
+
+
+
+
+# 8 境外域名 专用 回退 DNS / 兜底 DNS  
+# 严格遵循：向下询问DoT → DoH → UDP → IPv6（最安全、最快）（最后）
+# 第一个能用上，后面的直接忽略，根本不会问。
+# 等待超时timeout = 等多久没回应，就换下一个。timeout=1000  → 最多等 1秒
+# 国内用户访问国外 DNS，常用设置：
+# 协议
+# 推荐 timeout参数
+# DoT
+# 2000 ms (2秒)
+# DoH
+# 2500 ms (2.5秒)
+# UDP
+# 1500–2000 ms
+# IPv6
+# 3000 ms (3秒)
+# DoH853端口限制需要有代理= DNS over HTTPS 用 HTTPS 加密的 DNS   DoH 把 DNS 请求包在 HTTPS 加密里  别人看不到你查什么域名，也没法乱改结果
+  fallback:
+    - 'https://dns.google/dns-query?timeout=2500'
+    - 'https://dns.cloudflare.com/dns-query?timeout=2500'
+
+
+    
+
+
+
+
+
+proxies:
+
+  - name: 🇺🇸 TG✈️youzaifuchenbot
+    type: vless
+    server: "2606:4700::"
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome    
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+  - name: 🇺🇸 YouZai
+    type: vless
+    server: 104.18.186.134
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome    
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"               # 默认写法 path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: v4嘿嘿0
+    type: vless
+    server: 172.67.171.12
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4嘿嘿1
+    type: vless
+    server: 104.17.226.72
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4嘿嘿2
+    type: vless
+    server: 104.21.231.220
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘿嘿3
+    type: vless
+    server: 2803:f800:52:76de:6477:54dc:8162:397a
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘿嘿4
+    type: vless
+    server: 2606:4700:28:e18a:1e6d:2964:36c:969a
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘿嘿5
+    type: vless
+    server: 2606:4700:3032:f537:62ff:50dc:b3ca:30cb
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+# 香港节点
+
+  - name: 🇭🇰 TG✈️fuchenyouzaibot
+    type: vless
+    server: 104.16.248.152
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"             # 默认写法 path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈0
+    type: vless
+    server: 104.16.151.93
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈1
+    type: vless
+    server: 104.17.185.133
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈2
+    type: vless
+    server: 104.19.51.175
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈3
+    type: vless
+    server: 104.16.241.187
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈4
+    type: vless
+    server: 104.16.250.53
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈5
+    type: vless
+    server: 104.16.150.254
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈6
+    type: vless
+    server: 104.17.25.77
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4哈哈7
+    type: vless
+    server: 104.17.173.160
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+  - name: v4哈哈8
+    type: vless
+    server: 104.19.39.142
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.HK.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: v4嘻嘻0
+    type: vless
+    server: 104.20.54.246
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4嘻嘻1
+    type: vless
+    server: 104.20.50.208
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4嘻嘻2
+    type: vless
+    server: 104.20.53.138
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘻嘻3
+    type: vless
+    server: 2606:4700:8d7b:625:adf2:3908:56e3:1beb
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘻嘻4
+    type: vless
+    server: 2606:4700:8d9a:c8f6:10a1:d0d7:fe34:de14
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    client-fingerprint: chrome
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6嘻嘻5
+    type: vless
+    server: 2606:4700:99ef:5459:9205:91e4:6d39:85ec
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🐴 CJK Auto Rules
+    type: vless
+    server: ProxyIP.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    client-fingerprint: chrome
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: 🇯🇵 v4嘻嘻1
+    type: vless
+    server: 162.159.128.137
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻2
+    type: vless
+    server: 162.159.135.190
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻3
+    type: vless
+    server: 162.159.129.97
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻4
+    type: vless
+    server: 162.159.130.116
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻5
+    type: vless
+    server: 162.159.133.167
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻6
+    type: vless
+    server: 162.159.134.209
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻7
+    type: vless
+    server: 162.159.136.28
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻8
+    type: vless
+    server: 162.159.137.223
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻9
+    type: vless
+    server: 162.159.140.238
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻10
+    type: vless
+    server: 162.159.142.146
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    client-fingerprint: chrome    
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻11
+    type: vless
+    server: 162.159.143.118
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻12
+    type: vless
+    server: 162.159.141.186
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻13
+    type: vless
+    server: 162.159.152.123
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻14
+    type: vless
+    server: 162.159.153.185
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻15
+    type: vless
+    server: 162.159.153.6
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻16
+    type: vless
+    server: 162.159.152.93
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻17
+    type: vless
+    server: 162.159.129.80
+    port: 2083
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻18
+    type: vless
+    server: 162.159.142.197
+    port: 2083
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻19
+    type: vless
+    server: 162.159.134.48
+    port: 2083
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇯🇵 v4嘻嘻20
+    type: vless
+    server: www.visa.co.jp
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.JP.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4吼吼0
+    type: vless
+    server: 213.210.4.49
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=213.210.4.49:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4吼吼1
+    type: vless
+    server: www.visa.com.tw
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=213.210.4.49:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v4吼吼2
+    type: vless
+    server: www.visa.com.tw
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.TW.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+  - name: v4吼吼3
+    type: vless
+    server: 213.210.4.49
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp:
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.TW.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: v6吼吼4
+    type: vless
+    server: ProxyIP.TW.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.TW.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6吼吼5
+    type: vless
+    server: 43.213.148.173
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=43.213.148.173"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: v6吼吼6
+    type: vless
+    server: tw.william.us.ci
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=tw.william.us.ci"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v4新加坡1
+    type: vless
+    server: www.visa.com.sg
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v4新加坡2
+    type: vless
+    server: 104.18.12.229
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v4新加坡3
+    type: vless
+    server: 104.18.13.229
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v4新加坡4
+    type: vless
+    server: ProxyIP.SG.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v4新加坡5
+    type: vless
+    server: 104.27.120.80
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡1
+    type: vless
+    server: 2606:4700:9c6f:d246:cde:5127:4305:2b37
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡2
+    type: vless
+    server: 2606:4700:9c6d:1f63:a79c:eb0d:2ac4:3a20
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡3
+    type: vless
+    server: 2606:4700:9c6c:c091:3982:bc93:caa6:f3b9
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡4
+    type: vless
+    server: 2606:4700:9a9e:25a:36d8:125a:d49d:32f4
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡5
+    type: vless
+    server: 2606:4700:9aec:cf73:672a:842:691c:e24e
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡6
+    type: vless
+    server: 2606:4700:9a98:6ecb:4f0a:9801:db53:f57e
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡7
+    type: vless
+    server: 2606:4700:83bf:c5fd:4b32:2ef0:93e2:56e9
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡8
+    type: vless
+    server: 2606:4700:8d7b:1007:15c2:7894:1ecd:715c
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇬 v6新加坡9
+    type: vless
+    server: 2606:4700:90dd:8d5:4d5d:d289:7ef8:f416
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SG.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇰🇷 v4韩国1
+    type: vless
+    server: ProxyIP.KR.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=129.154.50.159:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇰🇷 v4韩国2
+    type: vless
+    server: ProxyIP.KR.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.KR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇰🇷 v4韩国3
+    type: vless
+    server: 64.176.227.171
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.KR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇰🇷 v4韩国4
+    type: vless
+    server: 123.111.169.70
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.KR.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇰🇷 v4韩国5
+    type: vless
+    server: 119.205.235.58
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=119.205.235.58"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: 🇰🇷 v4韩国6
+    type: vless
+    server: kr.william.us.ci
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome    
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=kr.william.us.ci"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国0
+    type: vless
+    server: 104.16.101.164
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国1
+    type: vless
+    server: 104.18.34.177
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    client-fingerprint: chrome
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=103.13.208.242"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国2
+    type: vless
+    server: 104.16.128.3
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    client-fingerprint: chrome
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=91.149.203.145"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国3
+    type: vless
+    server: 104.16.128.3
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=84.8.145.58"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国4
+    type: vless
+    server: 104.18.34.177
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国5
+    type: vless
+    server: 94.131.122.186
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国6
+    type: vless
+    server: ProxyIP.GB.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国7
+    type: vless
+    server: 104.18.116.161
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇬🇧 v4英国8
+    type: vless
+    server: 104.18.124.69
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.GB.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇩🇪 v4德国1
+    type: vless
+    server: 23.251.50.237
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.DE.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇩🇪 v4德国2
+    type: vless
+    server: ProxyIP.DE.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.DE.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇪 v4瑞典1
+    type: vless
+    server: 91.186.216.240
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SE.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇪 v4瑞典2
+    type: vless
+    server: ProxyIP.SE.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SE.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇸🇪 v4瑞典3
+    type: vless
+    server: 20.240.242.20
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.SE.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇳🇱 v4荷兰1
+    type: vless
+    server: 94.131.11.254
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.NL.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇳🇱 v4荷兰2
+    type: vless
+    server: ProxyIP.NL.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.NL.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇫🇮 v4芬兰1
+    type: vless
+    server: 31.57.61.217
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FI.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇫🇮 v4芬兰2
+    type: vless
+    server: ProxyIP.FI.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.FI.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+  - name: 🇨🇦 v4加拿大1
+    type: vless
+    server: 209.38.12.25
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=209.38.12.25:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇨🇦 v4加拿大2
+    type: vless
+    server: 178.128.228.52
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=178.128.228.52:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇮🇳 v4印度0
+    type: vless
+    server: 167.179.27.92
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.IN.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇮🇳 v4印度1
+    type: vless
+    server: 167.179.27.92
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=167.179.27.92:443"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇷🇺 v4俄罗斯1
+    type: vless
+    server: ProxyIP.RU.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.RU.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇱🇻 v4拉脱维亚1
+    type: vless
+    server: ProxyIP.LV.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.LV.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇨🇦 v4加拿大3
+    type: vless
+    server: ProxyIP.CA.CMLiussss.net
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.CA.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🐥 shopify 🇭🇰
+    type: vless
+    server: www.shopify.com
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🐥 WTO 🇭🇰
+    type: vless
+    server: www.wto.org
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    client-fingerprint: chrome
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🐥 pages
+    type: vless
+    server: pages.cloudflare.com
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 🇺🇸 workers
+    type: vless
+    server: workers.cloudflare.com
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    tcp: true
+    udp: true
+    tls: true
+    client-fingerprint: chrome
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/pyip=ProxyIP.US.CMLiussss.net"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+
+  - name: 直连
+    type: direct
+    udp: true
+    tcp: true   
+
+
+
+  - name: "ipv4直连"
+    type: direct
+    udp: true
+    tcp: true
+    ip-version: ipv4
+    
+# 强制只用 IPv4不使用 IPv6
+
+
+
+  - name: "ipv6直连"
+    type: direct
+    udp: true
+    tcp: true
+    ip-version: ipv6
+
+# interface-name: eth0  
+# routing-mark: 1234
+# 优先ip-version: ipv4-prefer
+# 优先p-version: ipv6-prefer
+# interface-name: eth0  # 强制走网卡 eth0（Linux 物理网卡名）
+# routing-mark: 1234    # 给流量打标记 1234，配合 iptables 策略路由
+
+
+
+
+  - name: 广告延迟60秒
+    type: http
+    server: 127.0.0.1  # 本地空地址，不实际联网
+    port: 9999
+    tcp: true
+    client-fingerprint: chrome
+    timeout: 60000      # 60秒是 60000，让这个假节点等待60秒后超时的时间。然后切换至下个节点。然后受到影响的就可以通了，通了后会走分流规则。
+
+
+
+
+  - name: 'F🛫'
+    type: vless
+    server: 104.26.5.242
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    client-fingerprint: chrome
+    tcp: true
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+
+  - name: 'E🛫'
+    type: vless
+    server: 104.26.5.242
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    client-fingerprint: chrome
+    tcp: true
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+
+# 香港
+  - name: 'sk51'
+    type: socks5
+    server: 8.217.84.188
+    port: 1080
+    username: "123456"
+    password: "123456"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+
+  - name: 'sk52'
+    type: socks5
+    server: 8.210.81.245
+    port: 1080
+    username: "123456"
+    password: "123456"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+
+# 韩国 漏dns为香港
+  - name: 'sk53'
+    type: socks5
+    server: 117.52.17.19
+    port: 5555
+    username: "123"
+    password: "123"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+
+
+
+
+# 起飞   路过  落地  
+
+  - name: 'A🛫'
+    type: vless
+    server: 104.26.5.242
+    port: 443
+    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    client-fingerprint: chrome
+    tcp: true
+    udp: true
+    tls: true
+    network: ws
+    skip-cert-verify: false
+    servername: weikeduo.dpdns.org
+    ws-opts:
+      path: "/?ed=2560"
+      headers:
+        Host: weikeduo.dpdns.org
+
+  - name: 'sk51路过☁️'
+    type: socks5
+    server: 8.210.2.5
+    port: 1080
+    username: "123456"
+    password: "123456"
+    udp: true
+    dialer-proxy: '入口起飞 🛫🛫'    
+
+  - name: 'sk52落地🛬'
+    type: socks5
+    server: 8.210.27.112
+    port: 1080
+    username: "123456"
+    password: "123456"
+    udp: true
+    dialer-proxy: '中途路过 ☁️'    
+
+
+
+   
+
+# 香港
+  - name: 'sk5-1香港'
+    type: socks5
+    server: 155.117.188.91
+    port: 21005
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+# 台湾    
+  - name: 'sk5-2台湾'
+    type: socks5
+    server: twtbc2.uzuma.ru
+    port: 20309
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+# 日本     
+  - name: 'sk5-3日本'
+    type: socks5
+    server: 210.231.177.93
+    port: 21079
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+ 
+
+# 新加坡漏香港dns
+  - name: 'sk5-4新加坡'
+    type: socks5
+    server: 155.117.188.252
+    port: 24008
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+# 美国    
+  - name: 'sk5-5美国'
+    type: socks5
+    server: 23.80.91.245
+    port: 27026
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+# 新西兰    
+  - name: 'sk5-6新西兰'
+    type: socks5
+    server: 104.234.167.176
+    port: 30041
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+# 法属圭亚那
+  - name: 'sk5-7'
+    type: socks5
+    server: 200.13.142.30
+    port: 21011
+    username: "user"
+    password: "pass"
+    udp: true
+    dialer-proxy: '入口起飞 🛫'
+
+
+  - name: 🇺🇸 hy2ATT1
+    type: hysteria2
+    server: 23.80.91.245
+    port: 27025
+    password: u89mxmXhzZTtu1o5Rs5vOQ==
+    client-fingerprint: chrome
+    skip-cert-verify: true
+    udp: true   
+    tls: true
+    sni: www.bing.com
+    alpn:
+      - h3
+
+     
+
+
+
+# 全局ua自定义外部资源下载时使用的的 UA，默认为 clash.meta
+
+global-ua: clash.meta
+
+
+# 表示启用订阅提供商功能，允许加载悠哉定义的各类Provider。订阅或文件订阅
+providers: true
+
+PProviders: &PProviders
+  type: http
+  interval: 172800   # 48小时
+  proxy: "直连"
+  size-limit: 1024000    # 限制下载文件最大为 1000 KB，默认为0即不限制文件大小
+  header:
+    User-Agent:
+      - "Clash/v2.11.24"
+      - "mihomo/v1.19.21"
+  override: # 覆写节点加载时的一些配置项
+ # dialer-proxy: socks5  链式代理
+    skip-cert-verify: false  # 不跳证书
+    client-fingerprint: chrome   # 模拟浏览器
+    udp: true
+    tcp: true
+ # ip-version: ipv6-prefer         # 优先使用IPv6
+ # ip-version: ipv4-prefer         # 国内优先IPv4
+  health-check:
+    enable: true
+ # lazy: true  懒加载
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 86400 # 24小时
+    tolerance: 1000
+    expected-status: 204      # 当健康检查返回状态码与期望值不符时，认为节点不可用
+  filter: '^(?!.*(永久|全场|69云|时间|折扣码|超时请重新订阅|代表|分割线|网址发布|网站注册地址|注|防失联地址|您当前是试用套餐|满意请购买|使用|邀请返佣|TG频道|TG群组|qq号码|qq群|微信|WeChat|仅供个人使用|返利|机场|VPN|剩余流量|节点分享|电报群|TG群@|订阅进群|流量剩余 ≫|套餐到期|127.0.0.1|有效期|https://t.me|距离下次重置剩余|sufujia|只有爱懂的人才能用|线路少请更换软件看公告|您已到期|流量用完|请续费使用|续费后更新订阅|备用地址|永久地址|网址|官网|加入我的频道|加入我的群组|LSMOO|解锁更多优选节点|TG: @|telegram|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|traffic))'
+
+# 悠哉白名单 filter: 'a|b' 只留包含a或b的节点
+# 悠哉黑名单 正则反向匹配排除  filter: '^(?!.*(哈哈|呵呵))'
+
+
+
+# 代理订阅源管理模块：用于批量加载、更新外部订阅和本地文件中的节点
+
+proxy-providers:
+
+  ✈️kitty:
+    <<: *PProviders
+    proxy: "DIRECT"
+    url: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/Cloudflare-page-worker/refs/heads/main/Kitty.yaml"
+    path: ./proxies/2/kitty.yaml
+    override:
+      additional-prefix: '[✈️kitty]'
+      additional-suffix: " 悠哉"
+      proxy-name:
+# 香港
+        - pattern: "(.*)Hong Kong(.*)"
+          target: "$1香港$2"
+# 中国台湾
+        - pattern: "(.*)Taiwan(.*)"
+          target: "$1台湾$2"
+# 德国
+        - pattern: "(.*)Deutschland(.*)"
+          target: "$1德国$2"
+# 意大利
+        - pattern: "(.*)Italy(.*)"
+          target: "$1意大利$2"
+# 美国
+        - pattern: "(.*)United States(.*)"
+          target: "$1美国$2"
+# 法国
+        - pattern: "(.*)France(.*)"
+          target: "$1法国$2"
+# 韩国
+        - pattern: "(.*)Korea(.*)"
+          target: "$1韩国$2"
+# 新加坡
+        - pattern: "(.*)Singapore(.*)"
+          target: "$1新加坡$2"
+# 日本
+        - pattern: "(.*)Japan(.*)"
+          target: "$1日本$2"
+# 荷兰
+        - pattern: "(.*)Netherlands(.*)"
+          target: "$1荷兰$2"
+# 去掉多余和空格
+        - pattern: '(.*?)\s*\[Home\]\s*(.*)'
+          target: "$1$2"
+
+
+# 文件path默认只允许存储在 mihomo 的 Home Dir，如果想存储到其他位置，请通过设置 SAFE_PATHS 环境变量指定额外的安全路径。该环境变量的语法同本操作系统的PATH环境变量解析规则（即Windows下以分号分割，其他系统下以冒号分割）
+
+
+
+ 
+# 代理节点分组悠哉定义将多个代理节点按地区，功能，策略，等归类，实现流量的精细化路由，支持手动选择、自动测速、故障切换等多种管理模式
+# 支持的5 种代理分组类型url-test/fallback/load-balance/select/reject等
+
+
+proxy-groups:
+  - name: '🕹️ 手动选择 ✈️'
+    type: select
+    include-all: false
+    interval: 3600
+    url: 'https://www.gstatic.com/generate_204'
+    icon: 'https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/icon-192.png'
+    proxies:
+      - '🇺🇸 GV'
+      - '🇺🇸 TG✈️youzaifuchenbot'
+      - '🇺🇸 YouZai'
+      - '🇺🇸 US'
+      - '🇭🇰 TG✈️fuchenyouzaibot'
+      - '🇭🇰 HK'
+      - '🇸🇬 SG'
+      - '🇯🇵 JP'
+      - '🇰🇷 KR'
+      - '🇮🇳 iN'
+      - '🇹🇼 TW'
+      - '🇲🇴 MO'
+      - '🇦🇺 AU'
+      - '🇨🇦 CA'
+      - '🇬🇧 GB'
+      - '🇫🇷 FR'
+      - '🇩🇪 DE'
+      - '🇳🇱 NL'
+      - '🇸🇪 SE'
+      - '🇫🇮 Fi'
+      - '🇵🇱 PL'
+      - '🇷🇺 RU'
+      - '🇨🇭 CH'
+      - '🇱🇻 LV'
+      - '☁️ CF domain'
+      - '🔁 故障自动换下个节点 🔃'
+      - '⚖️ 负载均衡哈希 🇭🇰'
+      - '⚖️ 负载均衡轮询 🇭🇰'
+      - '⚖️ 负载均衡哈希 🇺🇸'
+      - '⚖️ 负载均衡轮询 🇺🇸'
+      - '🎮 PUBG 🇭🇰'
+      - '🎮 PUBG 🇺🇸'
+      - '☁️ cloudflare'
+      - '🎬 Netflix'
+      - '🎬 disney'
+      - '📺 YouTube'
+      - '🎶 TikTok'      
+      - '✈️ Telegram'
+      - 'Ⓜ️ Microsoft'
+      - 'Ⓜ️ bing'
+      - '🤖 openAi'
+      - '🤖 chatgpt'
+      - '🍎 apple'
+      - '🎮 Steam'
+      - '👻 github'
+      - '🎵 Spotify'
+      - '🐦 TwitterX'
+      - '✉️ outlook'
+      - '☁️ OneDrive'
+      - '入口起飞 🛫'
+      - '🇭🇰 出口落地 🛬'
+      - 'sk51'
+      - 'sk52'     
+      - 'sk53'
+      - 'sk51路过☁️'
+      - 'sk52落地🛬'
+      - '🇺🇸 hy2ATT1'
+      - 'sk5-1香港'
+      - 'sk5-2台湾'
+      - 'sk5-3日本'
+      - 'sk5-4新加坡'
+      - 'sk5-5美国'
+      - 'sk5-6新西兰'
+      - 'sk5-7'
+      - 'DIRECT'
+      - '直连'
+      - 'ipv4直连'
+      - 'ipv6直连'
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5       
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+      - v4嘻嘻0
+      - v4嘻嘻1
+      - v4嘻嘻2
+      - v6嘻嘻3
+      - v6嘻嘻4
+      - v6嘻嘻5
+      - v4吼吼0
+      - v4吼吼1
+      - v4吼吼2
+      - v4吼吼3
+      - v6吼吼4
+      - v6吼吼5
+      - v6吼吼6       
+
+
+
+     
+  - name: '🇺🇸 GV'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 20
+    url: 'https://www.gstatic.com/generate_204'
+    filter: "(?i)(拂尘)"
+    exclude-filter: "(?i)(🇭🇰|🇯🇵|🇸🇬|🇰🇷)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Google.png"
+    proxies:
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+
+
+
+
+
+# 一层示例 入口起飞分组
+
+  - name: '入口起飞 🛫'
+    type: select
+    include-all: false
+    interval: 3600
+    url: 'https://www.gstatic.com/generate_204'
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
+    proxies:
+      - 'E🛫'
+      - 'F🛫'
+
+
+
+
+# 手动选择 落地出口
+
+  - name: '🇭🇰 出口落地 🛬'
+    type: select
+    # include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 100
+    url: https://www.gstatic.com/generate_204
+    # filter: "(?i)(嘿嘿|哈哈|美国|🇺🇸|US|港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(F节点起飞|E节点起飞🛫|www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
+    proxies:
+      - 'sk51'
+      - 'sk52'     
+      - 'sk53'
+      - '🇺🇸 hy2ATT1'
+      - 'sk5-1香港'
+      - 'sk5-2台湾'
+      - 'sk5-3日本'
+      - 'sk5-4新加坡'
+      - 'sk5-5美国'
+      - 'sk5-6新西兰'
+      - 'sk5-7'
+
+
+
+
+# 二层示例  入口起飞
+
+  - name: '入口起飞 🛫🛫'
+    type: select
+   # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
+    proxies:
+      - 'A🛫'
+
+
+
+
+
+  - name: '中途路过 ☁️'
+    type: select
+   # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+    # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/路过.JPG"
+    proxies:
+      - 'sk51路过☁️'
+
+
+
+
+  - name: '出口落地 🛬🛬'
+    type: select
+    # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
+    proxies:
+      - 'sk52落地🛬'
+
+
+
+
+
+
+
+
+
+# name代理节点分组名字策略组名字
+  - name: '🇺🇸 US'              # 如有特殊符号，应当使用引号将其包裹
+# hidden: true。。在 api 返回`hidden`状态，以隐藏该策略组展示 (需要使用 api 的前端适配)。。在 api 返回`hidden`状态，以隐藏该策略组展示 (需要使用 api 的前端适配)。。。前端隐藏后端正常使用。就是隐藏该分组，但是不影响规则使用。
+    type: url-test  # 策略组分组类型 url-test自动选择/fallback故障转移切换下一个/load-balance负载均衡/select手动选择/reject拒绝等类型/REJECT-DROP拒绝，与`REJECT`不同的是，该策略将静默抛弃请求/PASS绕过，会使匹配规则时跳过此规则/COMPATIBLE兼容，在策略组筛选不出节点时出现，等效 DIRECT
+    include-all: true # 显示全部类型的所有节点 包括Proxies代理和订阅Provider的use订阅链接节点
+# include-all-proxies: true明确包含所Proxies有代理节点
+# include-all-providers: true明确包含所有Provider订阅use
+    exclude-type: direct # 显示全部节点
+# lazy: true 按需检测（悠哉定义：true表示仅当该分组有流量时才发起延迟测试，false表示启动客户端即全量测试，true更节省网络资源）懒惰状态，默认为`true`,未选择到当前策略组时，不进行测试
+    interval: 3600     # 检查间隔：一小时 自动检测一次节点质量
+    tolerance: 30   # 容差30
+# timeout: 5000超时时间：请求等待 5000毫秒 (5秒)，超时即判定为节点失败
+# max-failed-times: 5最大失败次数，超过则触发一次强制健康检查，默认 5
+# expected-status: 204健康检查时期望的 HTTP 响应状态码。若配置了该字段，则只有当响应状态码与期望状态一致时才认为节点可用。默认为 `*`，表示对响应状态不做要求。。可使用 `/` 匹配多个状态码，使用 `-` 匹配状态范围，可混合书写。。示例 匹配 200 和 302 状态码expected-status: 200/302。。。匹配 400 到 503 状态码。。。匹配 200 和 302 以及 400 到 503 状态码。expected-status: 200/302/400-503
+# disable-udp: true禁用 UDP：该组所有节点不转发 UDP 流量 (适合不支持 BBR 或 UDP 不稳定的节点)
+# interface-name: en0 看到最后 指定策略组的出站接口。优先级: 代理节点 > 代理策略 > 全局。绑定网络接口：强制通过 en0 网卡（通常是 Wi-Fi / 有线主网卡）发出请求？。。。代理组中的 interface-name 已弃用，请使用代理节点中的interface-name
+# routing-mark: 11451看到最后 路由标记：Linux 系统下设置防火墙标记 11451，配合系统路由表实现策略路由。。。代理组中的 routing-mark 已弃用，请使用代理节点中的routing-mark。策略组出站时附带路由标记，优先级: 代理节点 > 代理策略 > 全局
+# 只会检查代理组的 proxies 字段的代理，不会检查代理集合（proxy-providers）的代理（通过 use 引入的）。
+    url: https://www.gstatic.com/generate_204  # 健康检查URL：测试节点是否连通的地址 (Google 204 空页面)
+# 悠哉正则过滤器 筛选满足关键词或正则表达式：(?i)是不区分大小写。只保留名字中包含这些关键词的节点。。。。可以使用 ` 反引号，区分多个正则表达式
+    filter: "(?i)(sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states)"
+# 悠哉排除过滤器：剔除名字中包含这些关键词的节点  。。。可以使用 ` 反引号，区分多个正则表达式
+    exclude-filter: "(?i)(美洲|德国|波兰|英国|新加坡|东京|越南|加拿大|瑞士|法国|🇸🇬)"
+# exclude-type: "Shadowsocks|Http"排除类型剔除协议类型为 Shadowsocks 或 Http 的节点 (即使名字符合也会被排除) 。。。不支持正则表达式，通过 `|` 分割，根据节点类型排除，仅排除[引入出站代理](#proxies)无视大小写
+# 分组图标 在 api 返回`icon`所输入的字符串，以在该策略组显示 (需要使用 api 的前端适配)
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/United_States.png"   
+# 代理服务器节点 引入出站代理或其他策略组
+    proxies:
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+# 引用合集中的自定义机场名字
+# 缩进四 use:
+# 缩进六     - 'Kitty'
+
+
+
+
+
+  - name: '🇭🇰 HK'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 100
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Hong_Kong.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+
+
+
+
+
+
+
+
+
+
+  - name: '🎮 PUBG 🇭🇰'
+    type: fallback
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 15
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Hong_Kong.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+
+
+
+
+  - name: '🎮 PUBG 🇺🇸'
+    type: fallback
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states)"
+    exclude-filter: "(?i)(美洲|东京|瑞士|德国|新加坡|法国|波兰|英国|荷兰|芬兰|越南|🇸🇬)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/United_States.png"
+    proxies:
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+
+
+
+
+
+
+  - name: '🇹🇼 TW'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance:  50
+    url: https://www.gstatic.com/generate_204 
+    filter: "(?i)(🇹🇼|台湾|Taiwan|TW)"
+    exclude-filter: "(?i)(舒淇)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Taiwan.png"
+    proxies:
+      - v4吼吼0
+      - v4吼吼1
+      - v4吼吼2
+      - v4吼吼3
+      - v6吼吼4
+      - v6吼吼5
+      - v6吼吼6
+
+
+
+    
+  - name: '🇰🇷 KR'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(韩|kr|South Korea|KR|韩国|korea|🇰🇷)"
+    exclude-filter: "(?i)(visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Korea.png"
+
+
+
+  - name: '🇯🇵 JP'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo)"
+    exclude-filter: "(?i)(visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Japan.png"
+
+
+
+
+
+  - name: '🇸🇬 SG'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Singapore.png"
+
+
+
+
+  - name: '🇲🇴 MO'
+    type: url-test
+    include-all: true
+    exclude-type: direct    # 没有筛选出来节点会显示Selector(COMPATIBLE)选择器兼容模式 。持兼容运行，避免因环境差异导致导入配置文件失败。可以加入直连节点进去防止崩溃
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(澳门|🇲🇴|Macao|MO)"
+    exclude-filter: "(?i)(舒淇)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Macao.png"
+    proxies:
+      - 'COMPATIBLE'
+
+
+  - name: '🇮🇳 iN'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(印度|🇮🇳|iN|India)"
+    exclude-filter: "(?i)(舒淇)"
+
+
+  - name: '🇦🇺 AU'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(Australia|AU|🇦🇺|澳洲|澳大利亚)"
+    exclude-filter: "(?i)(门)"
+
+
+
+  - name: '🇨🇦 CA'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(Canada|CA|加拿大|🇨🇦)"
+    exclude-filter: "(?i)(非洲|America)"
+
+
+
+
+  - name: '🇬🇧 GB'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇬🇧|英国|GB|UK|Britian|伦敦|英格兰|United Kingdom|yingguo|lhr|uk)"
+    exclude-filter: "(?i)(🇸🇬|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/United_Kingdom.png"
+
+
+
+  - name: '🇫🇷 FR'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 15
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇫🇷|France|FR|法国|fra|fr)"
+    exclude-filter: "(?i)(非洲|🐥|🇺🇸|美国|America|Germany)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/France.png"
+    proxies:
+      - v4嘻嘻0
+      - v4嘻嘻1
+      - v4嘻嘻2
+      - v6嘻嘻3
+      - v6嘻嘻4
+      - v6嘻嘻5
+
+
+
+
+  - name: '🇩🇪 DE'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(DE|🇩🇪|德国|Germany)"
+    exclude-filter: "(?i)(香港|德国|首尔|日月潭|美国|日本|🇳🇱|developers)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Germany.png"
+
+
+
+  - name: '🇳🇱 NL'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇳🇱|荷兰|NL|Netherlands)"
+    exclude-filter: "(?i)(舒淇)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Netherlands.png"
+
+
+
+
+  - name: '🇸🇪 SE'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇸🇪|瑞典|Sweden|SE)"
+    exclude-filter: "(?i)(美国|sea)"
+
+
+
+
+  - name: '🇫🇮 Fi'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇫🇮|芬兰|fenlan|Finland|FI)"
+    exclude-filter: "(?i)(舒淇)"
+
+
+
+
+  - name: '🇵🇱 PL'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇵🇱|波兰|Poland|PL)"
+    exclude-filter: "(?i)(舒淇)"
+
+
+
+
+
+
+
+  - name: '🇷🇺 RU'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 3600
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(俄罗斯|Russia|🇷🇺|RU)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+  - name: '🇨🇭 CH'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(瑞士|🇨🇭|Switzerland|CH)"
+    exclude-filter: "(?i)(舒淇)"
+
+
+  - name: '🇱🇻 LV'
+    type: url-test
+    include-all: true
+    exclude-type: direct 
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(拉脱维亚|🇱🇻|Latvia|LV)"
+    exclude-filter: "(?i)(舒淇)"
+
+
+
+
+
+# 北美
+  - name: '🦁 North America 🎮'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(美国|🇺🇸|USA|US|United States|加拿大|🇨🇦|Canada|CA)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+# 南美
+  - name: '🦁 South America 🎮'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(巴西|Brazil|RR|🇧🇷|阿根廷|🇦🇷|Argentina|智利|🇨🇱|Chile)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+# 欧洲
+  - name: '🦅 Europe 🎮'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(俄罗斯|Russia|🇷🇺|德国|🇩🇪|法国|🇫🇷|英国|🇬🇧|西班牙|🇪🇸|意大利|🇮🇹|葡萄牙|🇵🇹|比利时|🇧🇪|奥地利|🇦🇹|爱尔兰|🇮🇪|卢森堡|🇱🇺|荷兰|🇳🇱|芬兰|🇫🇮|瑞典|🇸🇪|波兰|🇵🇱|挪威|🇳🇴|丹麦|🇩🇰|匈牙利|🇭🇺|捷克|🇨🇿|斯洛伐克|🇸🇰|罗马尼亚|🇷🇴|保加利亚|🇧🇬|塞尔维亚|🇷🇸|克罗地亚|🇭🇷|波黑|🇧🇦|黑山|🇲🇪|北马其顿|🇲🇰|阿尔巴尼亚|🇦🇱|立陶宛|🇱🇹|拉脱维亚|🇱🇻|爱沙尼亚|🇪🇪|格鲁吉亚|🇬🇪|亚美尼亚|🇦🇲|阿塞拜疆|🇦🇿)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+# 韩服
+  - name: 🎮 Korea 🇰🇷
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(韩国|🇰🇷)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+# 日服
+  - name: 🎮 Japan 🇯🇵
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(日本|🇯🇵)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+# 土耳其
+  - name: 🎮 Turkey 🇹🇷
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 3600
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(土耳其|🇹🇷)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+
+    
+
+
+# 亚洲服 东南亚服务器新加坡
+
+  - name: '🐵 PUBG 🎮 Asia'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(新加坡|Singapore|SG|🇸🇬|香港|Hong Kong|HK|🇭🇰|马来西亚|Malaysia|🇲🇾|泰国|Thailand|🇹🇭|印度尼西亚|Indonesia|🇮🇩|菲律宾|Philippines|🇵🇭|越南|🇻🇳|Vietnam|缅甸|🇲🇲|Myanmar|柬埔寨|🇰🇭|Cambodia|老挝|🇱🇦|Laos|文莱|🇧🇳|Brunei|蒙古|Mongolia|🇲🇳|印度|India|🇮🇳|巴基斯坦|Pakistan|🇵🇰)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+  - name: 🎮 PUBG Asia 🇰🇷 KR 🇯🇵 JP
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(🇰🇷|🇯🇵|韩国|Korea|KR|日本|Japan|JP)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+  - name: 🎮 PUBG Asia 🇹🇼 TW
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/Game.png"
+    filter: "(?i)(TW|台湾|🇹🇼|taiwan)"
+    exclude-filter: "(?i)(舒淇)"
+    proxies:
+      - COMPATIBLE
+
+
+
+
+
+
+
+  - name: ☁️ CF domain
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(visa|shopify|wto|time|icook|csgo|workers|pages|blog|one.dash|radar|developers)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/cloudflare.png"
+    exclude-filter: "(?i)(舒淇)"
+
+
+
+
+
+
+# 故障自动切换 显示全部节点
+
+  - name: 🔁 故障自动换下个节点 🔃
+    type: fallback
+    include-all: true
+    exclude-type: direct
+    interval: 60
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/故障转移.webp"
+    # filter: "(?i)(香港|HK|🇭🇰|日本|🇯🇵|JP|美国|🇺🇸|US|新加坡|🇸🇬|SG)"
+    exclude-filter: "(?i)(广告延迟30秒|亚洲|美洲|大洋洲|非洲|TG_bot)"
+
+
+
+# 负载均衡 type: load-balance
+# 分流策略 strategy: round-robin轮询策略，轮流上岗，一个请求换一个节点，按顺序循环使用。平均分摊流量。
+# 轮流上岗
+# 一个请求换一个节点
+# IP 乱跳，很涣散
+
+  - name: ⚖️ 负载均衡轮询 🇭🇰
+    type: load-balance
+    include-all: true
+    exclude-type: direct    
+    strategy: round-robin
+    interval: 60
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(港|香港|HK|🇭🇰)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/YouTube.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+
+# 负载均衡 type: load-balance
+# 分流策略 strategy: consistent-hashing一致性哈希策略，按网站固定节点同一个网站同一个节点。相同请求特征映射到同一个节点，保证会话稳定性）
+# 按网站固定节点
+# 同网站同IP
+# 不涣散，很稳定
+
+  - name: ⚖️ 负载均衡哈希 🇭🇰
+    type: load-balance
+    include-all: true
+    exclude-type: direct
+    strategy: consistent-hashing
+    interval: 60
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/负载2.webp"
+    filter: "(?i)(港|香港|HK|🇭🇰)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+# 负载均衡 type: load-balance
+# 分流策略 strategy: round-robin轮询策略，轮流上岗，一个请求换一个节点，按顺序循环使用。平均分摊流量
+# 轮流上岗
+# 一个请求换一个节点
+# IP 乱跳，很涣散
+
+  - name: ⚖️ 负载均衡轮询 🇺🇸
+    type: load-balance
+    include-all: true
+    exclude-type: direct
+    strategy: round-robin
+    interval: 60
+    tolerance: 30
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/负载2.webp"
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇺🇸|US|嘿嘿|美国)" 
+    exclude-filter: "(?i)(英国|法国|德国|荷兰|丹麦|瑞典|芬兰|波兰|瑞士|新加坡|越南|香港|东京|日本|韩国|首尔|🇸🇬)"
+    proxies:
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+
+
+
+
+
+# 负载均衡 type: load-balance
+# 分流策略 strategy: consistent-hashing一致性哈希策略，按网站固定节点同一个网站同一个节点。相同请求特征映射到同一个节点，保证会话稳定性）
+# 按网站固定节点
+# 同网站同IP
+# 不涣散，很稳定
+
+  - name: ⚖️ 负载均衡哈希 🇺🇸
+    type: load-balance
+    include-all: true
+    exclude-type: direct
+    strategy: consistent-hashing
+    interval: 60
+    tolerance: 30
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/负载2.webp"
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇺🇸|US|嘿嘿|美国)" 
+    exclude-filter: "(?i)(英国|法国|德国|荷兰|丹麦|瑞典|芬兰|波兰|瑞士|新加坡|越南|香港|东京|日本|韩国|首尔|🇸🇬)"
+    proxies:
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+
+
+
+
+
+  - name: ☁️ cloudflare
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(visa|shopify|wto|time|icook|csgo|workers|pages|blog|one.dash|radar|developers)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/cloudflare.png"
+    exclude-filter: "(?i)(舒淇)"
+
+
+
+  - name: 🎬 Netflix
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(香港|🇭🇰|hk)"
+    exclude-filter: "(?i)(cn|www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Netflix.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+  - name: 🎬 disney
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(香港|🇭🇰|hk)"
+    exclude-filter: "(?i)(cn|www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/disney-plus.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+
+  - name: 📺 YouTube
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(香港|🇭🇰|hk)"
+    exclude-filter: "(?i)(cn|www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/YouTube.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+
+
+
+
+
+  - name: ✈️ Telegram
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|香港|🇭🇰|hk|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Telegram.png"
+    proxies:
+      - v4哈哈0
+      - v4哈哈1
+      - v4哈哈2
+      - v4哈哈3
+      - v4哈哈4
+      - v4哈哈5
+      - v4哈哈6
+      - v4哈哈7
+      - v4哈哈8
+      - v4嘿嘿0
+      - v4嘿嘿1
+      - v4嘿嘿2
+      - v6嘿嘿3
+      - v6嘿嘿4
+      - v6嘿嘿5
+      - v4嘻嘻0
+      - v4嘻嘻1
+      - v4嘻嘻2
+      - v6嘻嘻3
+      - v6嘻嘻4
+      - v6嘻嘻5
+
+
+
+
+  - name: 🎶 TikTok
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/TikTok.png"
+
+
+
+  - name: Ⓜ️ Microsoft
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Microsoft.png"
+
+
+  - name: Ⓜ️ bing
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/microsoft-bing.png"
+
+
+  - name: 🍎 apple
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/apple.png"
+
+
+
+  - name: 🤖 openAi
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇯🇵|日本|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/openai.png"
+
+
+
+  - name: 🤖 chatgpt
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇯🇵|日本|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/chatgpt.png"
+
+
+  - name: 👻 github
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇯🇵|日本|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/2/github.png"
+
+
+
+
+
+  - name: 🎮 Steam
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 300
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Steam.png"
+
+
+
+
+  - name: 🎵 Spotify
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|🇸🇬|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Spotify.png"
+
+
+
+
+
+  - name: 🐦 TwitterX
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    filter: "(?i)(🇸🇬|日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|sg|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/Twitter.png"
+
+
+
+
+
+  - name: ☁️ OneDrive
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204 
+    filter: "(?i)(🇸🇬|日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/OneDrive.png"
+
+
+
+  - name: ✉️ outlook
+    type: url-test
+    include-all: true
+    exclude-type: direct    
+    interval: 3600
+    tolerance: 30
+    url: https://www.gstatic.com/generate_204 
+    filter: "(?i)(🇸🇬|日本|🇯🇵|jp|japan|东京|Tokyo|韩|kr|South Korea|KR|韩国|korea|🇰🇷|sea|sjc|美国|United States|US|🇺🇸|america|America|洛杉矶|西雅图|圣何塞|纽约|unitedstates|united states|新加坡|狮城|xinjiapo|singapore)"
+    exclude-filter: "(?i)(cn|www|visa|icook|visa)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/outlook.webp"
+
+
+  - name: 🙅🏻‍♂️PASS🙅🏻‍♀️
+    type: select
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/pass.JPG"
+    proxies:
+      - PASS
+# 绕过 跳过会使匹配规则时跳过此规则
+
+
+
+  - name: 🈲静默拦截⛔
+    type: select
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/盾牌阻止.webp"
+    proxies:
+      - REJECT-DROP
+ # 拒绝，与REJECT不同的是，该策略将静默抛弃请求
+
+
+
+
+  - name: 🈲心灵净化㊙️🈵☢️☣️
+    type: select
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/阻止病毒.webp"
+    proxies:
+      - REJECT
+      
+
+  - name: 🈲 广告自动拦截⛔⛔
+    type: select
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/红绿灯.jpg"
+    proxies:
+      - REJECT
+# 表示直接拒绝流量，不发送任何请求，实现拦截效果
+
+
+
+  - name: 🈲 广告自动拦截⛔⛔⛔
+    type: fallback
+    interval: 3600
+    timeout: 60
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/敬个礼.png"
+    proxies:
+      - 广告延迟60秒
+      - 🇺🇸 GV
+      - 🇺🇸 US
+      - 🕹️ 手动选择 ✈️
+      - 🇭🇰 HK
+      - DIRECT
+      - 直连
+# 表示直接拒绝流量，不发送任何请求，实现拦截效果 不通时切换到下个节点分组
+
+
+
+
+
+  - name: IPV4V6DIRECT
+    type: url-test
+    interval: 300
+    tolerance:  1
+    url: https://www.gstatic.com/generate_204
+    proxies:
+      - DIRECT
+      - 直连
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/大公鸡.png"
+
+
+
+  - name: IPV4DIRECT
+    type: url-test
+    interval: 300
+    tolerance:  1
+    url: https://www.gstatic.com/generate_204
+    proxies:
+      - ipv4直连
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/大公鸡.png"
+
+
+
+  - name: IPV6DIRECT
+    type: url-test
+    interval: 300
+    tolerance:  1
+    url: https://www.gstatic.com/generate_204
+    proxies:
+      - ipv6直连
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/大公鸡.png"
+
+
+
+
+  - name: 🔁 DNS Auto Switch
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    proxies:
+      - 🇺🇸 US
+      - 🇭🇰 HK
+      - DIRECT
+      - 直连
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/大公鸡.png"
+
+
+
+
+
+  - name: 🐟 漏网之鱼
+    type: fallback
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/漏网之鱼.gif"
+    proxies:
+      - 🇺🇸 GV
+      - 🇺🇸 US
+      - 🕹️ 手动选择 ✈️
+      - 🇭🇰 HK
+      - DIRECT
+      - 直连
+
+
+
+
+
+
+
+
+
+# 悠哉分流规则
+
+rules:  
+  - DOMAIN-SUFFIX,ip.sb,🕹️ 手动选择 ✈️
+
+  - PROCESS-NAME,com.liteapks.androidapps,IPV4V6DIRECT
+
+  - DOMAIN-SUFFIX,liteapks.com,IPV4V6DIRECT
+
+  - DOMAIN-SUFFIX,apkmirror.com,🕹️ 手动选择 ✈️  
+  
+  
+# 金牌
+  - DOMAIN-SUFFIX,blbtgg.com,DIRECT
+  - DOMAIN-SUFFIX,kqgfbs.com,DIRECT
+
+
+# 域名
+  - DOMAIN-SUFFIX,dash.domain.digitalplat.org,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,digitalplat.org,IPV4V6DIRECT
+
+  - PROCESS-NAME,com.tencent.ig,🎮 PUBG 🇭🇰
+
+  - DOMAIN-KEYWORD,gh-proxy.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,gh-proxy.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,chakaitui.dpdns.org,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,check.proxyip.cmliussss.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,shijindui.dpdns.org,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,raw.githubusercontent.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,github.com,IPV4V6DIRECT  
+  - DOMAIN-SUFFIX,testingcf.jsdelivr.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,fastly.jsdelivr.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,cdn.jsdelivr.net,IPV4V6DIRECT
+
+
+
+# ipv6 测试
+  - DOMAIN-SUFFIX,test-ipv6.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.ro,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.carnet.hr,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.roedu.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,ipv6ready.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.freerangecloud.com,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,test-ipv6,IPV4V6DIRECT
+
+  - DOMAIN-SUFFIX,fast.com,🕹️ 手动选择 ✈️
+  - DOMAIN-SUFFIX,ip.cn,🕹️ 手动选择 ✈️
+  - DOMAIN-SUFFIX,whoer.net,🕹️ 手动选择 ✈️
+ 
+  - DOMAIN-SUFFIX,whoer.com,🕹️ 手动选择 ✈️
+  - DOMAIN-SUFFIX,ipcheck.ing,🕹️ 手动选择 ✈️
+  - DOMAIN-SUFFIX,dns.whoer.cc,🕹️ 手动选择 ✈️
+  - DOMAIN-KEYWORD,whoer.net,🕹️ 手动选择 ✈️
+
+  - DOMAIN-KEYWORD,whoer.com,🕹️ 手动选择 ✈️
+
+  - DOMAIN-KEYWORD,ipcheck.ing,🕹️ 手动选择 ✈️
+
+# 内网局域网
+
+  - IP-CIDR,0.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,IPV4DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,198.18.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fd00::/8,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+  - DOMAIN-SUFFIX,acl4.ssr,DIRECT
+  - DOMAIN-SUFFIX,ip6-localhost,DIRECT
+  - DOMAIN-SUFFIX,ip6-loopback,DIRECT
+  - DOMAIN-SUFFIX,internal,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
+
+
+
+# 让国内dns走直连
+
+  - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
+  - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
+  - IP-CIDR,114.114.114.114/32,DIRECT,no-resolve
+  - IP-CIDR,211.140.197.58/32,DIRECT,no-resolve
+  - IP-CIDR,211.137.32.178/32,DIRECT,no-resolve
+
+  - IP-CIDR6,2400:3200::1/128,DIRECT,no-resolve
+  - IP-CIDR6,2400:3200:baba::1/128,DIRECT,no-resolve
+  - IP-CIDR6,2409:8014:2000::1/128,DIRECT,no-resolve
+  - IP-CIDR6,2409:8014:2000::2/128,DIRECT,no-resolve
+
+  - DOMAIN-SUFFIX,dns.alidns.com,DIRECT
+  - DOMAIN-KEYWORD,dns.alidns,DIRECT
+  - DOMAIN-SUFFIX,doh.pub,DIRECT
+  - DOMAIN-KEYWORD,doh.pub,DIRECT
+
+
+# 访问国外dns时走代理
+  - IP-CIDR,1.1.1.1/32,🇺🇸 US,no-resolve
+  - IP-CIDR,1.0.0.1/32,🇺🇸 US,no-resolve
+  - IP-CIDR,8.8.8.8/32,🇺🇸 US,no-resolve
+  - IP-CIDR,8.8.4.4/32,🇺🇸 US,no-resolve
+
+  - IP-CIDR6,2001:4860:4860::8888/128,🇺🇸 US,no-resolve
+  - IP-CIDR6,2001:4860:4860::8844/128,🇺🇸 US,no-resolve
+  - IP-CIDR6,2606:4700:4700::1111/128,🇺🇸 US,no-resolve
+  - IP-CIDR6,2606:4700:4700::1001/128,🇺🇸 US,no-resolve
+
+  - DOMAIN-SUFFIX,dns.cloudflare.com,🇺🇸 US
+
+  - DOMAIN-SUFFIX,dns.google,🇺🇸 US
+
+  - DOMAIN-SUFFIX,cloudflare-dns.com,🇺🇸 US
+
+
+
+
+
+
+
+
+
+# Cloudflare验证弹窗（人机验证/Just a moment）专用域名 → 直连
+  - DOMAIN-SUFFIX,challenges.cloudflare.com,DIRECT
+# Cloudflare 验证静态资源 → 直连
+  - DOMAIN-SUFFIX,cloudflareinsights.com,DIRECT
+
+
+
+  # 强制时间同步直连，防止 TUN 改时间
+  # Windows 系统时间同步
+  - DOMAIN-SUFFIX,time.windows.com,DIRECT
+  - DOMAIN-SUFFIX,time.nist.gov,DIRECT
+  # 国内公共 NTP 服务器
+  - DOMAIN-SUFFIX,ntp.aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,ntp.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,ntp.163.com,DIRECT
+  # 国际标准 NTP
+  - DOMAIN-SUFFIX,pool.ntp.org,DIRECT
+  - DOMAIN-SUFFIX,ntp.org,DIRECT  
+  
+ 
+  - PROCESS-NAME,com.huawei.smarthom,IPV4V6DIRECT
+  - PROCESS-NAME,com.cmri.universalap,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,hiwifi.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,leike.cc,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,miwifi.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,my.route,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,p.to,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,peiluyou.com,IPV4V6DIRECT  
+  - DOMAIN-SUFFIX,phicomm.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,router.ctc,IPV4V6DIRECT  
+  - DOMAIN-SUFFIX,routerlogin.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,tendawifi.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,zte.home,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,tplogin.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,wifi.cmcc,IPV4V6DIRECT
+  - DOMAIN,instant.arubanetworks.com,IPV4V6DIRECT
+  - DOMAIN,setmeup.arubanetworks.com,IPV4V6DIRECT
+  - DOMAIN,router.asus.com,IPV4V6DIRECT
+  - DOMAIN,www.asusrouter.com,IPV4V6DIRECT
+
+
+  # Epic Games 在线服务
+  - DOMAIN-SUFFIX,ol.epicgames.com,IPV4V6DIRECT
+  # 个推·地震速报（国内服务，直连）
+  - DOMAIN-SUFFIX,dizhensubao.getui.com,IPV4V6DIRECT
+  # Firefox 安全防护 CDN
+  - DOMAIN-SUFFIX,tracking-protection.cdn.mozilla.net,IPV4V6DIRECT
+  # EA Origin 下载 CDN
+  - DOMAIN,origin-a.akamaihd.net,IPV4V6DIRECT
+  # 腾讯视频加密认证
+  - DOMAIN,fairplay.l.qq.com,IPV4V6DIRECT
+  # 腾讯视频直播
+  - DOMAIN,livew.l.qq.com,IPV4V6DIRECT
+  # 腾讯视频播放
+  - DOMAIN,vd.l.qq.com,IPV4V6DIRECT
+  # 友盟错误日志上报
+  - DOMAIN,errlog.umeng.com,IPV4V6DIRECT
+  # 友盟消息推送
+  - DOMAIN,msg.umeng.com,IPV4V6DIRECT
+  - DOMAIN,msg.umengcloud.com,IPV4V6DIRECT
+  # 小米系统统计跟踪
+  - DOMAIN,tracking.miui.com,IPV4V6DIRECT
+  # 海外广告统计平台
+  - DOMAIN,app.adjust.com,IPV4V6DIRECT
+  # 国内广告统计
+  - DOMAIN,bdtj.tagtic.cn,IPV4V6DIRECT
+  # Hypixel 我的世界服务器奖励
+  - DOMAIN,rewards.hypixel.net,IPV4V6DIRECT
+  # 加拿大运营商 Koodo
+  - DOMAIN-SUFFIX,koodomobile.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,koodomobile.ca,IPV4V6DIRECT
+  # 群晖 Synology 动态域名
+  - DOMAIN-SUFFIX,synology.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,diskstation.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,i234.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,myds.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dscloud.biz,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dscloud.me,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dscloud.mobi,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dsmynas.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dsmynas.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dsmynas.org,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,familyds.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,familyds.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,familyds.org,IPV4V6DIRECT
+
+
+# 优选ip
+
+  - PROCESS-NAME,cfnat-android-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-darwin-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-darwin-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-dragonfly-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-freebsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-freebsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-freebsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-freebsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-386,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-arm,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-mips,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-mips64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-mips64le,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-mipsle,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-ppc64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-ppc64le,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-riscv64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-linux-s390x,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-netbsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-netbsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-netbsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-netbsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-openbsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-openbsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-openbsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-openbsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-plan9-386,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-plan9-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-solaris-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-termux,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows-386.exe,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows-amd64.exe,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows-arm.exe,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows-arm64.exe,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows7-386.exe,IPV4V6DIRECT
+  - PROCESS-NAME,cfnat-windows7-amd64.exe,IPV4V6DIRECT
+  - PROCESS-NAME,colo-android-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-darwin-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-darwin-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-dragonfly-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-freebsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,colo-freebsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-freebsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,colo-freebsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-386,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-arm,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-mips,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-mips64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-mips64le,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-mipsle,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-ppc64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-ppc64le,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-riscv64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-linux-s390x,IPV4V6DIRECT
+  - PROCESS-NAME,colo-netbsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,colo-netbsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-netbsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,colo-netbsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-openbsd-386,IPV4V6DIRECT
+  - PROCESS-NAME,colo-openbsd-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-openbsd-arm,IPV4V6DIRECT
+  - PROCESS-NAME,colo-openbsd-arm64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-plan9-386,IPV4V6DIRECT
+  - PROCESS-NAME,colo-plan9-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-solaris-amd64,IPV4V6DIRECT
+  - PROCESS-NAME,colo-windows-386.exe,IPV4V6DIRECT
+  - PROCESS-NAME,colo-windows-amd64.exe,IPV4V6DIRECT
+  - PROCESS-NAME,colo-windows-arm.exe,IPV4V6DIRECT
+  - PROCESS-NAME,colo-windows-arm64.exe,IPV4V6DIRECT
+  - PROCESS-NAME,subs-check.exe,IPV4V6DIRECT
+
+
+# 奈飞
+  - RULE-SET,Netflixip,🎬 Netflix,no-resolve
+#  空- RULE-SET,Netflixym,🎬 Netflix
+
+  - PROCESS-NAME,com.netflix.mediaclient,🎬 Netflix
+  - DOMAIN-SUFFIX,netflix.com,🎬 Netflix
+
+# 规避CF发起请求时，会携带 Argo* 标识的User - Agent。 然后让其这个请求走不被限制的代理节点     
+# - USER-AGENT,Argo*,指定一个奈飞不限制的节点。
+  - DOMAIN,e13252.dscg.akamaiedge.net,🎬 Netflix
+  - DOMAIN,h-netflix.online-metrix.net,🎬 Netflix
+  - DOMAIN,netflix.com.edgesuite.net,🎬 Netflix
+
+
+  - DOMAIN-SUFFIX,cookielaw.org,🎬 Netflix
+
+
+  - DOMAIN-SUFFIX,flxvpn.net,🎬 Netflix
+  - DOMAIN-SUFFIX,netflix.ca,🎬 Netflix
+  - DOMAIN-SUFFIX,netflix.com.au,🎬 Netflix
+  - DOMAIN-SUFFIX,netflix.com.edgesuite.net,🎬 Netflix
+
+  - DOMAIN-SUFFIX,netflix.net,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest0.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest1.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest10.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest2.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest3.com,🎬 Netflix
+
+
+
+  - DOMAIN-SUFFIX,netflixdnstest4.com,🎬 Netflix
+
+
+  - DOMAIN-SUFFIX,netflixdnstest5.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest6.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixdnstest7.com,🎬 Netflix
+ 
+  - DOMAIN-SUFFIX,netflixdnstest8.com,🎬 Netflix
+  
+
+  - DOMAIN-SUFFIX,netflixdnstest9.com,🎬 Netflix
+
+  - DOMAIN-SUFFIX,netflixinvestor.com,🎬 Netflix
+  - DOMAIN-SUFFIX,netflixstudios.com,🎬 Netflix
+
+
+  - DOMAIN-SUFFIX,netflixtechblog.com,🎬 Netflix
+
+
+  - DOMAIN-SUFFIX,nflximg.com,🎬 Netflix
+  - DOMAIN-SUFFIX,nflxext.com,🎬 Netflix
+  - DOMAIN-SUFFIX,nflximg.net,🎬 Netflix
+  - DOMAIN-SUFFIX,nflxsearch.net,🎬 Netflix
+  - DOMAIN-SUFFIX,nflxso.net,🎬 Netflix
+  - DOMAIN-SUFFIX,nflxvideo.net,🎬 Netflix
+
+  - DOMAIN-SUFFIX,onetrust.com,🎬 Netflix
+  - DOMAIN-SUFFIX,us-west-2.amazonaws.com,🎬 Netflix
+  - DOMAIN-KEYWORD,apiproxy-device-prod-nlb-,🎬 Netflix
+  - DOMAIN-KEYWORD,dualstack.apiproxy-,🎬 Netflix
+  - DOMAIN-KEYWORD,dualstack.ichnaea-web-,🎬 Netflix
+  - DOMAIN-KEYWORD,netflixdnstest,🎬 Netflix
+  - DOMAIN-KEYWORD,netflix,🎬 Netflix
+
+
+# 必应中国 直连
+  - DOMAIN,cn.bing.com,IPV4V6DIRECT
+
+
+# it之家
+  - DOMAIN-SUFFIX,ithome.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,m.ithome.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,api.ithome.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,img.ithome.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,static.ithome.com,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,ithome,IPV4V6DIRECT
+
+
+
+  # 1. vivo核心IP段
+  - IP-CIDR,113.108.0.0/16,IPV4V6DIRECT,no-resolve           # vivo华南节点（广东机房）
+  - IP-CIDR,183.232.0.0/16,IPV4V6DIRECT,no-resolve          # vivo华东节点（上海机房）
+  - IP-CIDR,220.173.0.0/16,IPV4V6DIRECT,no-resolve             # vivo华中节点（湖南机房）
+  - IP-CIDR,58.20.0.0/16,IPV4V6DIRECT,no-resolve                # vivo合作机房（云存储节点）
+  - IP-CIDR,183.230.0.0/16,IPV4V6DIRECT,no-resolve              # vivo备用节点（数据同步备份）
+  - IP-CIDR,113.108.247.0/24,IPV4V6DIRECT,no-resolve          # vivo PC端云服务节点（上海机房）
+
+  # 2. iQOO专属IP段
+  - IP-CIDR,120.232.0.0/16,IPV4V6DIRECT,no-resolve             # iQOO游戏服务器节点（广东机房，游戏更新/对战低延迟）
+  - IP-CIDR,183.239.0.0/16,IPV4V6DIRECT,no-resolve            # iQOO云服务备用节点（浙江机房，云同步备份）
+  - IP-CIDR,113.106.0.0/16,IPV4V6DIRECT,no-resolve           # iQOO系统更新节点（广东机房，OriginOS升级包下载）
+  - IP-CIDR,183.57.0.0/16,IPV4V6DIRECT,no-resolve           # iQOO游戏中心资源节点（湖南机房，游戏礼包/插件加载）
+  - IP-CIDR,27.17.0.0/16,IPV4V6DIRECT,no-resolve              # iQOO账号安全节点（江苏机房，账号登录验证/风控）
+  - IP-CIDR,123.151.0.0/16,IPV4V6DIRECT,no-resolve             # iQOO社区与客服节点（北京机房，社区发帖/在线客服）
+  
+  # 豆包服务器IP段
+  - IP-CIDR,101.226.0.0/16,IPV4V6DIRECT,no-resolve                            # 豆包常用服务器IP段1（百度/字节系）
+  - IP-CIDR,123.125.0.0/16,IPV4V6DIRECT,no-resolve                              # 豆包常用服务器IP段2（百度系）
+  - IP-CIDR,180.101.0.0/16,IPV4V6DIRECT,no-resolve                               # 豆包备用服务器IP段（覆盖更多节点）
+  - IP-CIDR,220.181.0.0/16,IPV4V6DIRECT,no-resolve                                   # 豆包备用服务器IP段（北方节点）
+
+
+# 境内服务器IP段直接匹配出境易境内服务器IP，避免域名解析异常导致功能失效
+  - IP-CIDR,103.235.76.0/22,IPV4V6DIRECT,no-resolve                           # 出境易上海境内服务器IP段（负责华东地区用户请求）
+  - IP-CIDR,120.241.16.0/20,IPV4V6DIRECT,no-resolve                            # 出境易北京境内服务器IP段（主数据中心，存储用户核心信息）
+  - IP-CIDR,183.131.72.0/21,IPV4V6DIRECT,no-resolve                             # 出境易杭州境内服务器IP段（备用数据中心，分担流量压力）
+
+
+
+
+# 1. 云服务与账号类（数据同步、登录验证）
+  - DOMAIN-SUFFIX,vivo.com,IPV4V6DIRECT                                   # vivo主域名（云服务入口、账号验证）
+  - DOMAIN-SUFFIX,vivo.com.cn,IPV4V6DIRECT                                 # vivo国内主域名（云同步核心接口）
+  - DOMAIN-SUFFIX,vivocloud.com,IPV4V6DIRECT                                  # vivo云服务专属域名（数据同步、存储）
+  - DOMAIN-SUFFIX,vivoidc.com,IPV4V6DIRECT                                     # vivo IDC数据中心（云服务服务器节点）
+  - DOMAIN-SUFFIX,vivocloudapi.com,IPV4V6DIRECT                               # vivo云服务API域名（同步指令、状态查询）
+  - DOMAIN-SUFFIX,findphone.vivo.com,IPV4V6DIRECT                           # vivo/iQOO查找手机专属域名
+  - DOMAIN-SUFFIX,iqoo.com,IPV4V6DIRECT                                      # iQOO主域名（账号、社区、服务）
+  - DOMAIN-SUFFIX,iqoo.com.cn,IPV4V6DIRECT                                   # iQOO国内主域名（云服务、系统接
+
+
+
+# 2. CDN与资源类（静态资源、大文件加速）
+  - DOMAIN-SUFFIX,vivocdn.com,IPV4V6DIRECT                                     # vivo官方CDN（图标、样式、安装包）
+  - DOMAIN-SUFFIX,vivocdn.cn,IPV4V6DIRECT                                      # vivo国内CDN（大文件同步加速）
+  - DOMAIN-SUFFIX,alivovo.com,IPV4V6DIRECT                                     # vivo与阿里合作CDN（云资源分发）
+  - DOMAIN-SUFFIX,iqoocdn.com,IPV4V6DIRECT                                     # iQOO专属CDN（游戏资源、系统更新）
+# 3. 系统功能类（应用商店、音乐、互传等）
+  - DOMAIN-SUFFIX,vivomarket.com,IPV4V6DIRECT                                  # vivo/iQOO应用商店域名
+  - DOMAIN-SUFFIX,vivoame.com,IPV4V6DIRECT                                     # vivo/iQOO音乐服务域名（i音乐）
+  - DOMAIN-SUFFIX,vivofiletransfer.com,IPV4V6DIRECT                            # vivo/iQOO互传功能域名
+  - DOMAIN-SUFFIX,iqoogame.com,IPV4V6DIRECT                                    # iQOO游戏中心专属域名（游戏更新、福利）
+  - DOMAIN-SUFFIX,pc.vivocloud.com,IPV4V6DIRECT                                # PC端vivo云服务专属域名（登录、文件传输）
+  - DOMAIN-SUFFIX,suite.vivo.com,IPV4V6DIRECT                                  # vivo手机助手PC端域名（驱动、数据管理）
+  - DOMAIN-SUFFIX,suite.iqoo.com,IPV4V6DIRECT                                  # iQOO手机助手PC端域名（驱动、数据管理）
+# 4. 兜底匹配类（避免域名遗漏）
+  - DOMAIN-KEYWORD,vivoCloud,IPV4V6DIRECT                                      # 兜底匹配vivo云服务相关请求
+  - DOMAIN-KEYWORD,iQOOCloud,IPV4V6DIRECT                                      # 兜底匹配iQOO云服务相关请求
+  - DOMAIN-KEYWORD,云服务,IPV4V6DIRECT                                         # 中文关键词兜底（覆盖云服务相关链接）
+  - DOMAIN-KEYWORD,vivo,IPV4V6DIRECT                                           # 兜底匹配vivo全品类相关域名
+  - DOMAIN-KEYWORD,iqoo,IPV4V6DIRECT                                           # 兜底匹配iQOO全品类相关域名
+
+
+# 1. 手机端 - vivo专属进程
+  - PROCESS-NAME,com.vivo.vivocloud,IPV4V6DIRECT                               # vivo云服务核心APP进程
+  - PROCESS-NAME,com.vivo.account,IPV4V6DIRECT                                 # vivo账号进程（云服务登录依赖）
+  - PROCESS-NAME,com.vivo.findphone,IPV4V6DIRECT                               # vivo查找手机进程
+  - PROCESS-NAME,com.vivo.backup,IPV4V6DIRECT                                  # vivo云备份进程
+  - PROCESS-NAME,com.bbk.cloud,IPV4V6DIRECT                                    # vivo云服务历史进程（老机型）
+  - PROCESS-NAME,com.vivo.cloud,IPV4V6DIRECT                                   # vivo云服务后台进程（新机型）
+  - PROCESS-NAME,com.vivo.cloudservice,IPV4V6DIRECT                            # vivo云服务后台同步进程
+  - PROCESS-NAME,com.vivo.disk,IPV4V6DIRECT                                    # vivo云盘进程
+  - PROCESS-NAME,com.vivo.cloud.disk,IPV4V6DIRECT                              # vivo云盘后台进程
+  - PROCESS-NAME,com.bbk.appstore,IPV4V6DIRECT                                 # vivo应用商店进程
+  - PROCESS-NAME,com.android.bbkmusic,IPV4V6DIRECT                             # vivo i音乐进程
+  - PROCESS-NAME,com.vivo.easyshare,IPV4V6DIRECT                               # vivo互传进程
+  - PROCESS-NAME,com.vivo.pushservice,IPV4V6DIRECT                             # vivo推送引擎（系统通知）
+  - PROCESS-NAME,com.vivo.wallet,IPV4V6DIRECT                                  # vivo钱包进程（支付、门禁卡）
+  - PROCESS-NAME,com.vivo.game,IPV4V6DIRECT                                    # vivo游戏中心进程
+  - PROCESS-NAME,com.vivo.agent,IPV4V6DIRECT                                   # vivo Jovi语音进程
+  - PROCESS-NAME,com.vivo.assistant,IPV4V6DIRECT                               # vivo智能助手进程
+  - PROCESS-NAME,com.vivo.gallery,IPV4V6DIRECT                                 # vivo相册进程（云相册同步）
+  - PROCESS-NAME,com.android.filemanager,IPV4V6DIRECT                           # vivo文件管理进程（云盘访问）
+  - PROCESS-NAME,com.bbk.updater,IPV4V6DIRECT                                  # vivo系统升级进程（OTA更新）
+  - PROCESS-NAME,com.vivo.email,IPV4V6DIRECT                                   # vivo电子邮件进程（账号同步）
+  - PROCESS-NAME,com.vivo.calendar,IPV4V6DIRECT                                # vivo日历进程（日程同步）
+  - PROCESS-NAME,com.vivo.notes,IPV4V6DIRECT                                   # vivo便签进程（便签同步）
+  - PROCESS-NAME,com.bbk.account,IPV4V6DIRECT                                  # vivo账号历史进程（老机型）
+  - PROCESS-NAME,com.bbk.launcher2,IPV4V6DIRECT                                # vivo桌面进程
+  - PROCESS-NAME,com.vivo.browser,IPV4V6DIRECT                                 # vivo浏览器进程
+  - PROCESS-NAME,com.vivo.space,IPV4V6DIRECT                                   # vivo官网进程
+  - PROCESS-NAME,com.vivo.hybrid,IPV4V6DIRECT                                  # vivo快应用进程
+  - PROCESS-NAME,com.vivo.abe,IPV4V6DIRECT                                     # vivo智慧引擎进程
+  - PROCESS-NAME,com.vivo.hiboard,IPV4V6DIRECT                                 # vivo智慧桌面进程
+  - PROCESS-NAME,com.vivo.appfilter,IPV4V6DIRECT                               # vivo管家服务插件
+  - PROCESS-NAME,com.vivo.numbermark,IPV4V6DIRECT                              # vivo陌生来电识别
+  - PROCESS-NAME,com.vivo.faceunlock,IPV4V6DIRECT                              # vivo面部识别进程
+  - PROCESS-NAME,com.vivo.aitranslate,IPV4V6DIRECT                             # vivo语音翻译进程
+  - PROCESS-NAME,com.vivo.weather,IPV4V6DIRECT                                 # vivo天气进程
+  - PROCESS-NAME,com.vivo.weather.provider,IPV4V6DIRECT                           # vivo天气存储进程
+  - PROCESS-NAME,com.vivo.sim.contacts,IPV4V6DIRECT                             # vivo SIM卡联系人服务
+  - PROCESS-NAME,com.android.bbksoundrecorder,IPV4V6DIRECT                           # vivo录音机进程
+  - PROCESS-NAME,com.vivo.scanner,IPV4V6DIRECT                                 # vivo扫一扫进程
+  - PROCESS-NAME,com.vivo.videoeditor,IPV4V6DIRECT                             # vivo照片电影进程
+  - PROCESS-NAME,com.vivo.upnpserver,IPV4V6DIRECT                              # vivo智慧投屏进程
+  - PROCESS-NAME,com.vivo.magazine,IPV4V6DIRECT                                # vivo阅图锁屏服务
+  - PROCESS-NAME,com.vivo.video.floating,IPV4V6DIRECT                           # vivo视频通话美颜
+  - PROCESS-NAME,com.vivo.safecenter,IPV4V6DIRECT                               # vivo安全中心进程
+  - PROCESS-NAME,com.vivo.doubleinstance,IPV4V6DIRECT                           # vivo应用分身进程
+  - PROCESS-NAME,com.vivo.vivokaraoke,IPV4V6DIRECT                             # vivo移动KTV进程
+  - PROCESS-NAME,com.vivo.favorite,IPV4V6DIRECT                                # vivo收藏进程
+  - PROCESS-NAME,com.android.bbklog,IPV4V6DIRECT                               # vivo Log信息采集进程
+  - PROCESS-NAME,com.yozo.vivo.officevivo,IPV4V6DIRECT                           # vivo文档阅读器进程
+  - PROCESS-NAME,com.vivo.globalsearch,IPV4V6DIRECT                            # vivo全局搜索进程
+  - PROCESS-NAME,com.vlife.vivo.wallpaper,IPV4V6DIRECT                           # vivo动态锁屏服务
+  - PROCESS-NAME,com.sohu.inputmethod.sogou.vivo,IPV4V6DIRECT                           # vivo搜狗输入法定制版
+  - PROCESS-NAME,com.vivo.widget.calendar,IPV4V6DIRECT                           # vivo日历挂件进程
+  - PROCESS-NAME,com.vivo.smartshot,IPV4V6DIRECT                               # vivo超级截屏进程
+  - PROCESS-NAME,com.vivo.aiengine,IPV4V6DIRECT                                # vivo AI服务引擎进程
+  - PROCESS-NAME,com.vivo.contentcatcher,IPV4V6DIRECT                           # vivo全局内容识别进程
+  - PROCESS-NAME,com.yuchuang.xycapkshare,IPV4V6DIRECT                           # vivo APK提取与分享进程
+  - PROCESS-NAME,com.vivo.sdkplugin,IPV4V6DIRECT                               # vivo服务安全插件进程
+  - PROCESS-NAME,com.vivo.vtouch,IPV4V6DIRECT                                  # vivo智慧视觉进程
+  - PROCESS-NAME,com.mobile.iroaming,IPV4V6DIRECT                              # vivo流量商店进程
+  - PROCESS-NAME,com.vivo.gamewatch,IPV4V6DIRECT                               # vivo游戏监控进程
+  - PROCESS-NAME,com.vivo.daemonService,IPV4V6DIRECT                           # vivo后台服务进程
+  - PROCESS-NAME,com.vivo.vms,IPV4V6DIRECT                                     # vivo移动服务
+
+
+
+# 2. 手机端 - iQOO专属进程
+  - PROCESS-NAME,com.iqoo.vivocloud,IPV4V6DIRECT                               # iQOO云服务核心进程（部分机型）
+  - PROCESS-NAME,com.iqoo.account,IPV4V6DIRECT                                 # iQOO账号进程（独立账号机型）
+  - PROCESS-NAME,com.iqoo.findphone,IPV4V6DIRECT                               # iQOO查找手机进程
+  - PROCESS-NAME,com.iqoo.secure,IPV4V6DIRECT                                  # iQOO管家进程（系统安全）
+  - PROCESS-NAME,com.iqoo.game,IPV4V6DIRECT                                    # iQOO游戏中心进程
+  - PROCESS-NAME,com.iqoo.gamewatch,IPV4V6DIRECT                               # iQOO游戏监控进程（性能调节）
+  - PROCESS-NAME,com.iqoo.ui,IPV4V6DIRECT                                      # iQOO桌面进程（OriginOS专属）
+  - PROCESS-NAME,com.iqoo.neo.game,IPV4V6DIRECT                                # iQOO Neo系列游戏优化进程
+# 3. 手机端 - 通用系统进程（vivo/iQOO共需）
+  - PROCESS-NAME,org.codeaurora.bluetooth,IPV4V6DIRECT                           # 蓝牙核心进程
+  - PROCESS-NAME,org.codeaurora.btmultisim,IPV4V6DIRECT                           # 蓝牙多SIM卡适配进程
+  - PROCESS-NAME,org.codeaurora.ims,IPV4V6DIRECT                                # VoLTE网络通信进程
+  - PROCESS-NAME,com.ibimuyu.lockscreen,IPV4V6DIRECT                            # 通用锁屏服务进程
+  - PROCESS-NAME,com.sohu.inputmethod.sogou,IPV4V6DIRECT                           # 搜狗输入法通用进程
+
+  - DOMAIN,worldwide.sogou.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,sogou.com,IPV4V6DIRECT
+  - DOMAIN,open.e.kuaishou.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,kuaishou.cn,IPV4V6DIRECT
+
+
+  # 夸克浏览器相关
+  - IP-CIDR,111.13.216.153/32,IPV4V6DIRECT,no-resolve  
+  - IP-CIDR6,2409:8c04:1006:3000::5/128,IPV4V6DIRECT,no-resolve
+  - DOMAIN-SUFFIX,quark.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,aiclk.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,ctobsnssdk.com,IPV4V6DIRECT
+  - DOMAIN,h5.sm.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,sm.cn,IPV4V6DIRECT
+  - DOMAIN,broccoli.uc.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,uc.cn,IPV4V6DIRECT
+
+  # 淘宝/阿里CDN相关
+  - DOMAIN,adashx.m.taobao.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,taobao.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,alicdn.com,IPV4V6DIRECT
+  - DOMAIN,gw.alicdn.com,IPV4V6DIRECT
+
+  # 字节跳动相关
+  - DOMAIN-SUFFIX,volces.com,IPV4V6DIRECT
+  - DOMAIN,mssdk.volces.com,IPV4V6DIRECT
+
+  # 百度相关
+  - DOMAIN,newclient.map.baidu.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,baidu.com,IPV4V6DIRECT
+
+  - PROCESS-NAME,com.quark.browser,IPV4V6DIRECT                                 # 夸克浏览器进程
+
+  - PROCESS-NAME,com.ucmobile.lite,IPV4V6DIRECT                                 # UC浏览器进程
+  - PROCESS-NAME,com.unionpay,IPV4V6DIRECT                                      # 云闪付进程
+  - PROCESS-NAME,com.unionpay.tsmservice,IPV4V6DIRECT                           # 银联可信服务组件
+  - PROCESS-NAME,com.chinamobile.mcloud,IPV4V6DIRECT                            # 中国移动云盘进程
+  - PROCESS-NAME,com.vkontakte.android,IPV4V6DIRECT                             # VK社交软件进程
+  - PROCESS-NAME,com.liteapks.androidapps,IPV4V6DIRECT                           # 破解商店进程
+  - PROCESS-NAME,com.azure.authenticator,IPV4V6DIRECT                           # 二次验证进程
+# 4. 电脑端 - vivo/iQOO通用进程
+  - PROCESS-NAME,vivoCloud.exe,IPV4V6DIRECT                                    # vivo云服务PC客户端主进程
+  - PROCESS-NAME,vivoCloudService.exe,IPV4V6DIRECT                             # vivo云服务PC后台同步进程
+  - PROCESS-NAME,iQOOCloud.exe,IPV4V6DIRECT                                    # iQOO云服务PC客户端主进程
+  - PROCESS-NAME,vivoSuite.exe,IPV4V6DIRECT                                    # vivo手机助手PC端进程
+  - PROCESS-NAME,iQOOSuite.exe,IPV4V6DIRECT                                    # iQOO手机助手PC端进程
+  - PROCESS-NAME,vivoDriverInstaller.exe,IPV4V6DIRECT                           # vivo PC端驱动安装进程
+# 三星手机规则
+  - DOMAIN-SUFFIX,galaxy.store,IPV4V6DIRECT                                                 # 商店
+  - DOMAIN-SUFFIX,samsung.com,IPV4V6DIRECT                                                 # 官网
+
+
+
+ # 华为手机分流规则                         
+  - DOMAIN-SUFFIX,appgallery.huawei.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,huaweicloud.com,IPV4V6DIRECT
+  - PROCESS-NAME,cn.cj.pe,IPV4V6DIRECT # 139邮箱
+  - PROCESS-NAME,com.baidu.BaiduMap,IPV4V6DIRECT # 百度
+  - PROCESS-NAME,com.huawei.hiskytone,IPV4V6DIRECT # 天际通
+  - PROCESS-NAME,com.mt.mtxx.mtxx,IPV4V6DIRECT # 美图秀秀
+  - PROCESS-NAME,com.sohu.inputmethod.sogou,IPV4V6DIRECT # 搜狗输入法
+  - PROCESS-NAME,com.smile.gifmaker,IPV4V6DIRECT # 快手
+  - PROCESS-NAME,cn.android.sia.exitentrypermit,IPV4V6DIRECT # 移民局app
+  - PROCESS-NAME,cn.cyberIdentity.certification,IPV4V6DIRECT # 国家网络身份认证
+  - PROCESS-NAME,cn.wps.moffice_eng,IPV4V6DIRECT # wps办公
+  - PROCESS-NAME,com.MobileTicket,IPV4V6DIRECT # 铁路12306
+  - PROCESS-NAME,com.cmcc.cmvideo,IPV4V6DIRECT # 咪咕视频
+  - PROCESS-NAME,com.dlmetro.app,IPV4V6DIRECT # 公交卡
+  - PROCESS-NAME,com.cmcc.hebao,IPV4V6DIRECT # 移动和包
+  - PROCESS-NAME,com.greenpoint.android.mc10086.activity,IPV4V6DIRECT # 中国移动app
+  - PROCESS-NAME,com.haier.uhome.uplus,IPV4V6DIRECT # 海尔智家
+  - PROCESS-NAME,com.jingdong.app.mall,IPV4V6DIRECT # 京东
+  - PROCESS-NAME,com.mzk.android,IPV4V6DIRECT # 公交通行
+  - PROCESS-NAME,com.ss.android.ugc.aweme,IPV4V6DIRECT # 抖音
+  - PROCESS-NAME,com.sdu.didi.psnger,IPV4V6DIRECT # 滴滴出行
+  - PROCESS-NAME,com.tmri.app.main,IPV4V6DIRECT # 交管12123
+  - PROCESS-NAME,com.umetrip.android.msky.app,IPV4V6DIRECT # 航旅纵横
+  - PROCESS-NAME,com.ygkj.chelaile.standard,IPV4V6DIRECT # 车来了
+  - PROCESS-NAME,com.android.browser,IPV4V6DIRECT # 华浏览器
+  - PROCESS-NAME,com.android.calendar,IPV4V6DIRECT # 华日历
+  - PROCESS-NAME,com.android.contacts,IPV4V6DIRECT # 华联系人
+  - PROCESS-NAME,com.android.contacts,IPV4V6DIRECT # 华电话
+  - PROCESS-NAME,com.android.deskclock,IPV4V6DIRECT # 华时钟
+  - PROCESS-NAME,com.android.gallery3d,IPV4V6DIRECT # 华图库
+  - PROCESS-NAME,com.android.mediacenter,IPV4V6DIRECT # 华音乐
+  - PROCESS-NAME,com.android.mms,IPV4V6DIRECT # 华信息
+  - PROCESS-NAME,com.android.settings,IPV4V6DIRECT # 华设置
+  - PROCESS-NAME,com.android.soundrecorder,IPV4V6DIRECT # 华录音
+  - PROCESS-NAME,com.android.stk,IPV4V6DIRECT # 华sim卡应用
+  - PROCESS-NAME,com.example.android.notepad,IPV4V6DIRECT # 华备忘录
+  - PROCESS-NAME,com.huawei.android.findmyphone,IPV4V6DIRECT # 华查找设备
+  - PROCESS-NAME,com.huawei.camera,IPV4V6DIRECT # 华相机
+  - PROCESS-NAME,com.huawei.hidisk,IPV4V6DIRECT # 华文件管理
+  - PROCESS-NAME,com.huawei.himovie,IPV4V6DIRECT # 华视频
+  - PROCESS-NAME,com.huawei.vassistant,IPV4V6DIRECT # 华智慧语音
+  - PROCESS-NAME,com.huawei.android.hwouc,IPV4V6DIRECT # 华软件更新
+  - PROCESS-NAME,com.huawei.android.thememanager,IPV4V6DIRECT # 主题
+  - PROCESS-NAME,com.huawei.android.totemweather,IPV4V6DIRECT # 华天气
+  - PROCESS-NAME,com.huawei.appmarket,IPV4V6DIRECT # 华应用商店
+  - PROCESS-NAME,com.huawei.gameassistant,IPV4V6DIRECT # 华应用助手
+  - PROCESS-NAME,com.huawei.health,IPV4V6DIRECT # 华为健康
+  - PROCESS-NAME,com.huawei.hicloud,IPV4V6DIRECT # 华为云空间
+  - PROCESS-NAME,com.huawei.meetime,IPV4V6DIRECT # 华为畅联
+  - PROCESS-NAME,com.huawei.phoneservice,IPV4V6DIRECT # 我的华为
+  - PROCESS-NAME,com.huawei.systemmanager,IPV4V6DIRECT # 华手机管家
+  - PROCESS-NAME,com.huawei.wallet,IPV4V6DIRECT # 华钱包
+  - PROCESS-NAME,com.vmall.client,IPV4V6DIRECT # 华商城
+  - PROCESS-NAME,com.dangbei.ai,IPV4V6DIRECT                                            # 当贝ai
+  - PROCESS-NAME,com.baidu.duer.superapp,IPV4V6DIRECT                                             # 小度
+  - PROCESS-NAME,cmccwm.mobilemusic,IPV4V6DIRECT                                             # 咪咕音乐
+  - PROCESS-NAME,com.baidu.searchbox,IPV4V6DIRECT                                            # 百度
+  - PROCESS-NAME,com.baidu.wenku,IPV4V6DIRECT                                              # 百度文库
+  - PROCESS-NAME,com.dangbei.ai,IPV4V6DIRECT                                             # 当贝ai
+  - PROCESS-NAME,com.dangbei.remotecontroller,IPV4V6DIRECT                                             # 当贝家
+  - PROCESS-NAME,com.cmic.heduohao,IPV4V6DIRECT                                              # 和多号
+  - PROCESS-NAME,com.huawei.android.pushagent,IPV4V6DIRECT                                             # 华为手机的系统推送服务进程
+  - PROCESS-NAME,data.hicloud.com,IPV4V6DIRECT                                              # 华为云服务的核心数据域名
+  - PROCESS-NAME,com.huawei.rcsserviceapplication,IPV4V6DIRECT                                            # 华为手机通讯服务
+  - PROCESS-NAME,com.huawei.hiaction.share_user,IPV4V6DIRECT                                              # 华为设备间快捷分享功能的核心组件
+  - PROCESS-NAME,channel.hitouch.hicloud.com,IPV4V6DIRECT                                             # 华为手机一碰传互传互联云端支持
+  - PROCESS-NAME,com.huawei.hwid,IPV4V6DIRECT                                            # 华为账号（Huawei ID）的核心服务组件
+  - PROCESS-NAME,grs.dbankcloud.eu,IPV4V6DIRECT                                              # 华为面向欧洲地区的全球资源调度（GRS）域名
+
+
+# deepseek 规则
+  - DOMAIN-SUFFIX,deepseek.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,deepseek.ai,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,deepseek,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,deepseek.chat,IPV4V6DIRECT
+  - PROCESS-NAME,com.deepseek.chat,IPV4V6DIRECT                        
+# 豆包核心业务域名（全量覆盖，含主站、API、资源）
+  - DOMAIN-SUFFIX,doubao.com,IPV4V6DIRECT                                  # 豆包主域名（如web端、官网）
+  - DOMAIN-SUFFIX,doubaoapis.com,IPV4V6DIRECT                              # 豆包核心API接口域名（对话、功能调用）
+  - DOMAIN-SUFFIX,doubaoimg.com,IPV4V6DIRECT                                # 豆包资源域名（图片、表情、附件）
+  - DOMAIN-SUFFIX,doubaocdn.com,IPV4V6DIRECT                               # 豆包CDN加速域名（静态资源加载）
+# 豆包CDN及资源域名 豆包依赖的第三方资源域名（避免代理拦截静态资源）
+  - DOMAIN-SUFFIX,bdimg.com,IPV4V6DIRECT                                 # 百度系CDN（豆包部分图片/图标依赖）
+  - DOMAIN-SUFFIX,bdstatic.com,IPV4V6DIRECT                                # 百度系静态资源（豆包样式/脚本依赖）
+  - DOMAIN-SUFFIX,qianfanapi.com,IPV4V6DIRECT                              # 百度千帆API（豆包部分AI能力依赖）
+  - DOMAIN-SUFFIX,qianfancdn.com,IPV4V6DIRECT                               # 百度千帆CDN（AI能力相关资源）
+  - DOMAIN-SUFFIX,bytedance.com,IPV4V6DIRECT
+  - PROCESS-NAME,com.larus.nova,IPV4V6DIRECT                                                # 豆包
+  - PROCESS-NAME,com.bytedance.doubao,IPV4V6DIRECT                                  # 豆包APP进程（精准匹配手机端APP，优先于其他规则）
+  - DOMAIN-KEYWORD,Doubao,IPV4V6DIRECT                                # 豆包专属UA标识（覆盖网页端、小程序端请求）
+# 腾讯元宝
+  - PROCESS-NAME,com.tencent.hunyuan.app.chat,IPV4V6DIRECT
+# 腾讯规则微信QQ
+  - DOMAIN-SUFFIX,qq.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,wx.qq.com,IPV4V6DIRECT                                  # 微信相关域名
+  - DOMAIN-SUFFIX,im.qq.com,IPV4V6DIRECT                                                # QQ即时通讯相关域名
+  - PROCESS-NAME,com.tencent.mm,IPV4V6DIRECT                                 # 微信进程
+  - PROCESS-NAME,com.tencent.mobileqq,IPV4V6DIRECT                       # QQ进程
+  - PROCESS-NAME,WeChat.exe,IPV4V6DIRECT
+  - PROCESS-NAME,QQ.exe,IPV4V6DIRECT
+  - PROCESS-NAME,com.tencent.androidqqmailr,IPV4V6DIRECT                                          # 手机qq邮箱
+  - DOMAIN-KEYWORD,qq,IPV4V6DIRECT                                               # 关键词qq直播
+  - DOMAIN-KEYWORD,weixin,IPV4V6DIRECT
+
+ # 百度网盘
+  - PROCESS-NAME,BaiduNetdisk.exe,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,pan.baidu.com,IPV4V6DIRECT                                    # 百度网盘主域名
+  - DOMAIN-SUFFIX,baidupcs.com,IPV4V6DIRECT                             # 百度网盘相关存储域名
+# 腾讯视频TV版（极光TV）
+  - PROCESS-NAME,com.tencent.tv,IPV4V6DIRECT                                          # 安卓端包名，PC端若有客户端可类似查找进程名
+  - DOMAIN-SUFFIX,qq.com,IPV4V6DIRECT                                                    # 腾讯相关服务
+  - DOMAIN-SUFFIX,v.qq.com,IPV4V6DIRECT                                              # 腾讯视频域名
+ # 爱奇艺TV版（银河奇异果）
+  - PROCESS-NAME,com.qiyi.video.tv,IPV4V6DIRECT                                      # 安卓端包名
+  - DOMAIN-SUFFIX,qiyi.com,IPV4V6DIRECT                                             # 爱奇艺基础服务域名
+  - DOMAIN-SUFFIX,tv.qiyi.com,IPV4V6DIRECT                                           # 爱奇艺TV版相关域名
+# 优酷TV版（CIBN酷喵影视）
+  - PROCESS-NAME,com.youku.tv,IPV4V6DIRECT                                      # 安卓端包名
+  - DOMAIN-SUFFIX,youku.com,IPV4V6DIRECT                                         # 优酷基础服务域名
+  - DOMAIN-SUFFIX,tv.youku.com,IPV4V6DIRECT                                        # 优酷TV版相关域名
+
+
+# 咪咕规则
+  - DOMAIN-SUFFIX,migu.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,miguvideo.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,cmvideo.com,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,migu,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,cmvideo,IPV4V6DIRECT
+  - DOMAIN-KEYWORD,miguvideo,IPV4V6DIRECT
+
+  - DOMAIN-SUFFIX,10086.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,139.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,chinamobile.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,cmcc.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,cmcc,IPV4V6DIRECT
+
+
+# PayPal 规则
+  - DOMAIN-KEYWORD,paypal,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,paypal.com,IPV4V6DIRECT
+  - PROCESS-NAME,com.paypal.android.p2pmobile,IPV4V6DIRECT
+# 币安
+  - PROCESS-NAME,com.binance.dev,IPV4V6DIRECT                                  # 币安
+# 欧易
+  - PROCESS-NAME,com.okinc.okex.gp,IPV4V6DIRECT                                # 欧易
+
+
+#惠普
+  - DOMAIN-SUFFIX,arubanetworks.com,IPV4V6DIRECT                                    # Aruba Networks（属于惠普公司）提供的网络设备和解决方案域名，用于管理企业无线网络和交换机系统
+ #华硕
+  - DOMAIN-SUFFIX,asus.com,IPV4V6DIRECT                                                      # 华硕公司的官方网站，用于销售和支持其电子产品，包括主板、笔记本、路由器等。
+  - DOMAIN-SUFFIX,asusrouter.com,IPV4V6DIRECT                                            # 与华硕路由器相关的域名，用于路由器设备的管理和支持
+
+
+
+
+# 出境易 分流规则
+  - DOMAIN-SUFFIX,chujingyi.com,IPV4V6DIRECT                             # 出境易主域名（境内功能入口，如APP首页、用户中心）
+  - DOMAIN-SUFFIX,chujingyi.cn,IPV4V6DIRECT                             # 出境易境内备用域名（主域名解析异常时兜底）
+  - DOMAIN-SUFFIX,chujingyi.net,IPV4V6DIRECT                            # 出境易数据同步域名（本地行程云备份、配置同步）
+
+  - DOMAIN-KEYWORD,chujingyi-api,IPV4V6DIRECT                         # 出境易境内API接口（如验证码发送、登录验证请求）
+  - DOMAIN-KEYWORD,chujingyi,IPV4V6DIRECT                               # 置顶关键词规则，所有含“chujingyi”的请求优先匹配专属规则
+
+# 关联第三方服务，对接境内外支付、运营商等第三方，按属性匹配路由
+  - DOMAIN-SUFFIX,chujingyi-alipay.com,IPV4V6DIRECT                          # 境内支付宝支付对接（境内支付通道，直连更稳定）
+  - DOMAIN-SUFFIX,chujingyi-wechatpay.com,IPV4V6DIRECT                         # 境内微信支付对接（境内支付通道，避免代理延迟）
+  - DOMAIN-SUFFIX,chujingyi-10086.com,IPV4V6DIRECT                       # 境内中国移动漫游对接（境内运营商服务，直连保畅通）
+  - DOMAIN-SUFFIX,chujingyi-paypal.com,IPV4V6DIRECT                        # 境外PayPal支付对接（境外支付通道，需代理访问）
+
+
+
+# open ai 和ChatGPT  相互的，监控 / 时间 / 常用第三方直连（避免走代理影响延迟/计费）
+  - DOMAIN-SUFFIX,datadoghq.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,datadog.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,pool.ntp.org,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,ntp.org,IPV4V6DIRECT
+
+
+# 高德地图 或使用高德地图SDK的应用会调用，只要有定位权限后台会调用真恶心。
+  - DOMAIN-SUFFIX,amap.com,IPV4V6DIRECT
+  - PROCESS-NAME,com.amap.android.location,IPV4V6DIRECT
+   
+
+
+
+  - GEOIP,LAN,IPV4V6DIRECT,no-resolve             # 悠哉规则类型：GEOIP（基于IP归属地匹配）；值：LAN（内网IP归属地）；参数：no-resolve；目标分组：IPV4V6DIRECT
+  
+  - GEOIP,CN,IPV4V6DIRECT,no-resolve                # 悠哉规则类型：GEOIP；值：CN（中国IP归属地）；参数：no-resolve；目标分组：IPV4V6DIRECT
+
+  - GEOSITE,cn,IPV4V6DIRECT                                # 悠哉规则类型：GEOSITE（基于域名归属地分类匹配）；值：cn（中国大陆域名分类）；目标分组：IPV4V6DIRECT
+
+  - GEOSITE,CN,IPV4V6DIRECT                                   # 悠哉规则类型：GEOSITE（基于域名归属地分类匹配）；值：cn（中国大陆域名分类）；目标分组：IPV4V6DIRECT
+
+  - GEOSITE,private,IPV4V6DIRECT                           # 规则作用：匹配GEOSITE的private分类（非公共互联网域名），避免代理导致内网访问失败  1. 家庭/企业内网域名（如 server.local、printer.lan）2. 设备本地管理地址（如路由器 router.asus.com、NAS synology.local）3. 内部服务域名（如公司OA、数据库管理域名）
+
+  - GEOSITE,geolocation-cn,IPV4V6DIRECT # 匹配所有中国大陆域名走直连节点
+  
+
+  - DOMAIN-SUFFIX,cn,IPV4V6DIRECT  
+  - DOMAIN-SUFFIX,com.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,net.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,org.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,gov.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,edu.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,ac.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,mil.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,bj.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,sh.cn,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,ln.cn,IPV4V6DIRECT
+
+
+
+
+
+
+# 手机系统分流规则
+  - DOMAIN,android.uid.system,IPV4V6DIRECT    #安卓手机系统级用户标识，系统核心进程
+
+
+# 广告试点工程
+
+# DoubleClick 广告拦截
+
+  - DOMAIN-SUFFIX,ad.doubleclick.net,🈲 广告自动拦截⛔⛔ # DoubleClick广告服务器
+  - DOMAIN,googleads.g.doubleclick.net,🈲 广告自动拦截⛔⛔ # 定向拦截YouTube广告相关的点击与数据统计域名
+  - DOMAIN,pubads.g.doubleclick.net,🈲 广告自动拦截⛔⛔ # 拦截YouTube视频广告的投放脚本加载域名
+  - DOMAIN-SUFFIX,doubleclick.net,🈲 广告自动拦截⛔⛔ # 谷歌广告投放域名，视频前贴片广告常通过该域名加载广告相关 是谷歌旗下的广告服务域名，许多广告投放会依赖该域名或其相关子域名，通过此设置可阻止与之相关的广告请求，能提升网络浏览体验，加快网页加载速度，减少带宽占用，还可在一定程度上增强隐私保护。
+  
+# Google Ads 核心拦截
+
+  - DOMAIN-SUFFIX,googleadservices.com,🈲 广告自动拦截⛔⛔ # YouTube广告核心服务域名，多数开头广告请求依赖此后缀
+  - DOMAIN-SUFFIX,adservice.google.com,🈲 广告自动拦截⛔⛔ # Google全球广告服务
+  - DOMAIN-SUFFIX,adservice.google.com.hk,🈲 广告自动拦截⛔⛔ # 香港区广告服务
+  - DOMAIN-SUFFIX,adservice.google.com.sg,🈲 广告自动拦截⛔⛔ # 新加坡区广告服务
+
+# Gmail 广告拦截
+  - DOMAIN,ogads-pa.googleapis.com,🈲 广告自动拦截⛔⛔ # Gmail内置广告接口，屏蔽后Gmail无广告
+
+# Google 广告联盟/网页广告
+  - DOMAIN-SUFFIX,pagead2.googlesyndication.com,🈲 广告自动拦截⛔⛔ # Google网页广告投放主域名
+  - DOMAIN-SUFFIX,googlesyndication.com,🈲 广告自动拦截⛔⛔ # Google广告联盟，网页/APP广告
+
+# 广告统计/监测
+  - DOMAIN-SUFFIX,admeasurement.com,🈲 广告自动拦截⛔⛔ # 广告效果监测与数据统计
+
+# YouTube 专属追踪
+  - DOMAIN-SUFFIX,ads.youtube.com,🈲 广告自动拦截⛔⛔ # YouTube广告相关接口
+
+  - DOMAIN-SUFFIX,youtubeads.googleapis.com,🈲 广告自动拦截⛔⛔
+
+
+
+
+# 谷歌
+
+# Google 下载服务器（直连速度快）
+  - DOMAIN,dl.google.com,🇺🇸 GV
+
+# Google 广告统计服务
+  - DOMAIN-SUFFIX,googletraveladservices.com,🇺🇸 GV
+
+
+  - DOMAIN,taskassist-pa.googleapis.com,🇺🇸 GV
+  # 谷歌Gmail 后台任务/智能助理接
+  - DOMAIN,appsgrowthpromo-pa.googleapis.com,🇺🇸 GV
+  # Gmail 后台推广，增长接口
+  - DOMAIN-SUFFIX,inbox.google.com,🇺🇸 GV
+  # Gmail收件箱专用，走美国节点
+  - DOMAIN-SUFFIX,mail.google.com,🇺🇸 GV
+  # Gmail主邮箱接口，走美国节点 
+
+  - DOMAIN-SUFFIX,appsgenaiserver-pa.googleapis.com,🇺🇸 GV
+# Gmail AI服务接口，走美国节点
+  - DOMAIN-SUFFIX,peoplestack-pa.googleapis.com,🇺🇸 GV
+# Gmail联系人服务接口，走美国节点
+  - DOMAIN-SUFFIX,notifications-ueeshp-pa.googleapis.com,🇺🇸 GV
+# Gmail通知推送接口，走美国节点
+# 谷歌自动填充内容服务 → 走Google Voice美国节点
+  - DOMAIN,content-autofill.googleapis.com,🇺🇸 GV
+
+
+
+  - PROCESS-NAME,com.google.android.gm,🇺🇸 GV
+  # 谷歌邮箱进程名
+
+
+  - DOMAIN-SUFFIX,android.googleapis.com,🇺🇸 GV
+   # Google账号/系统服务接口，走美国节点
+
+  - DOMAIN-SUFFIX,mtalk.google.com,🇺🇸 GV
+# Google推送/消息服务接口，走美国节点
+
+
+# Google Play商店（应用下载/更新）→ 走Google Voice美国节点
+  - DOMAIN,play.google.com,🇺🇸 GV
+
+  - DOMAIN,services.googleapis.cn,🇺🇸 GV
+
+  - DOMAIN-SUFFIX,googleapis.cn,🇺🇸 GV
+
+  - PROCESS-NAME,com.android.vending,🇺🇸 GV
+  # 谷歌商店
+
+
+
+# youtube
+
+# YouTube 核心接口域名
+  - DOMAIN,youtubei.googleapis.com,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 视频资源域名后缀
+  - DOMAIN-SUFFIX,googlevideo.com,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 图片资源域名后缀
+  - DOMAIN-SUFFIX,ytimg.com,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 主域名后缀
+  - DOMAIN-SUFFIX,youtube.com,⚖️ 负载均衡轮询 🇭🇰
+
+# 获取视频播放所需的资源、视频封面图等
+  - DOMAIN-SUFFIX,ggpht.com,⚖️ 负载均衡轮询 🇭🇰
+
+# 域名含youtube关键字
+  - DOMAIN-KEYWORD,youtube,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 视频资源域名关键字
+  - DOMAIN-KEYWORD,googlevideo,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 接口域名关键字
+  - DOMAIN-KEYWORD,youtubei,⚖️ 负载均衡轮询 🇭🇰
+
+# YouTube 安卓端进程名
+  - PROCESS-NAME,com.google.android.youtube,⚖️ 负载均衡轮询 🇭🇰
+
+# 谷歌音乐安卓端进程名
+  - PROCESS-NAME,com.google.android.apps.youtube.music,⚖️ 负载均衡轮询 🇭🇰
+
+# 谷歌音乐修改进程名
+  - PROCESS-NAME,app.revanced.android.apps.youtube.music,⚖️ 负载均衡轮询 🇭🇰
+
+
+
+# 谷歌服务规则（悠哉定义：按服务敏感度分级，低敏感服务走香港节点（低延迟），高敏感服务走美国节点（适配性））
+# 谷歌低敏感服务（悠哉用途：日常工具类服务，对节点地域无强要求，优先低延迟）
+
+# 谷歌身份验证器进程名
+
+  - PROCESS-NAME,com.google.android.apps.authenticator2,🇺🇸 GV
+
+
+
+  - PROCESS-NAME,com.google.android.apps.maps,🇺🇸 GV                         # 谷歌地图进程名
+  - PROCESS-NAME,com.google.ar.lens,🇺🇸 GV                                              # 谷歌智能镜头进程名
+  - PROCESS-NAME,com.google.android.apps.translate,🇺🇸 GV                    # 谷歌翻译进程名
+  - PROCESS-NAME,com.google.android.apps.docs,🇺🇸 GV                          # 谷歌云端硬盘进程名
+
+  - PROCESS-NAME,com.google.android.inputmethod.latin,🇺🇸 GV               # 谷歌输入法进程名
+  - PROCESS-NAME,com.google.android.syncadapters.contacts,🇺🇸 GV       # 谷歌通讯录同步进程名
+  - PROCESS-NAME,com.google.android.syncadapters.calendar,🇺🇸 GV       # 谷歌日历同步进程名
+
+# 谷歌中敏感服务（悠哉用途：合作伙伴服务/通信服务，需稳定节点 ）
+  - PROCESS-NAME,com.google.android.contactkeys,🇺🇸 GV                         # 谷歌联系人密钥进程名
+
+  - PROCESS-NAME,com.google.android.ims,🇺🇸 GV                                   # 谷歌运营商通信服务进程名
+
+
+  - PROCESS-NAME,com.google.android.partnersetup,🇺🇸 GV      # 谷歌合作伙伴设置进程名
+
+# 谷歌 高风险验证 规则，例如google voice gv规则等,逐步完善中.谷歌高敏感服务（悠哉用途：账号验证、GV 等服务，对节点地域有强要求，需美国节点）
+  - DOMAIN,voice.googleapis.com,🇺🇸 GV
+
+
+  - DOMAIN,voice.google.com,🇺🇸 GV
+
+
+
+  - DOMAIN,peoplestack-pa.googleapis.com,🇺🇸 GV  
+  - DOMAIN,www.google-analytics.com,🇺🇸 GV
+ 
+  - DOMAIN,ogads-pa.clients6.google.com,🇺🇸 GV
+
+# 属于Google用于各种服务的检测和数据收集
+
+  - DOMAIN-SUFFIX,gvt1.com,🇺🇸 GV
+
+  - DOMAIN-SUFFIX,gvt2.com,🇺🇸 GV                 # 谷歌CDN域视频音频内容分发大或大规模分发内容通过这个来加速
+
+  - DOMAIN-SUFFIX,gstatic.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,gstatic.cn,🇺🇸 GV
+
+  - DOMAIN-SUFFIX,googleapis.com,🇺🇸 GV
+
+  - DOMAIN-SUFFIX,withgoogle.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,googleusercontent.com,🇺🇸 GV          # 涉及Google应用的内容和功能服务。
+  - DOMAIN-SUFFIX,doubleclick.net,🇺🇸 GV
+
+# 谷歌高风险进程
+  - PROCESS-NAME,com.google.android.gms,🇺🇸 GV            # GooglePlay服务
+
+# Google服务框架
+  - PROCESS-NAME,com.google.android.gsf,🇺🇸 GV
+
+
+
+  - PROCESS-NAME,com.android.chrome,🇺🇸 GV                  # 谷歌浏览器  
+  - PROCESS-NAME,com.google.android.apps.googlevoice,🇺🇸 GV        # GV  voice
+
+# 谷歌安卓API服务（系统谷歌账号/验证/同步）→ 走Google Voice美国节点
+  - DOMAIN,android.apis.google.com,🇺🇸 GV
+# 谷歌账号登录/验证服务 → 走Google Voice美国节点
+  - DOMAIN,accounts.google.com,🇺🇸 GV
+# 谷歌安全浏览服务 → 走Google Voice美国节点
+  - DOMAIN,safebrowsing.googleapis.com,🇺🇸 GV 
+
+  - PROCESS-NAME,com.google.uid.shared,🇺🇸 GV     # 是谷歌相关的共享用户ID服务，通常与谷歌账号验证、应用授权等功能有关。该连接指向 Google Play 商店的安全端口，可能是用于验证、下载应用或同步数据
+
+  - PROCESS-NAME,com.google.android.googlequicksearchbox,🇺🇸 GV           # Google 搜索应用的核心进程，主要负责提供快速搜索、语音识别和搜索建议等功能。通常由 Google LLC 维护，是 Android 系统中重要的预装应用之一。
+
+# 谷歌高风险关键词兜底
+  - DOMAIN-KEYWORD,voice,🇺🇸 GV
+  - DOMAIN-KEYWORD,googleapis,🇺🇸 GV                       # 通常用于谷歌提供的API服务
+  - DOMAIN-KEYWORD,peoplestack,🇺🇸 GV
+  - DOMAIN-KEYWORD,accounts.google,🇺🇸 GV
+  - DOMAIN-KEYWORD,googleusercontent,🇺🇸 GV
+
+# 谷歌google.com域名后缀兜底 太广泛
+  - DOMAIN-SUFFIX,google.com,🇺🇸 GV
+
+
+# google 关键词，太广泛需要垫底，与出境易中的谷歌内容呼应，出境易进程垫底兜底。
+  - DOMAIN-KEYWORD,google,🇺🇸 GV
+
+
+
+# 谷歌兜底结束。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。。
+
+
+
+
+# open ai 规则  ChatGPT
+  - PROCESS-NAME,com.openai.chatgpt,🇺🇸 GV 
+  - DOMAIN-KEYWORD,openai.chatgpt,🇺🇸 GV 
+  - DOMAIN-KEYWORD,openai,🇺🇸 GV 
+
+  - DOMAIN-SUFFIX,openai.com,🇺🇸 GV 
+  - DOMAIN,android.chat.openai.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,openaiapis.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,api.openai.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,platform.openai.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,cdn.openai.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,relay.openai.com,🇺🇸 GV
+  - DOMAIN-KEYWORD,chatgpt,🇺🇸 GV
+  - DOMAIN-SUFFIX,ab.chatgpt.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,chatgpt.com,🇺🇸 GV
+
+
+
+
+  # 电视商店和桌面
+  - PROCESS-NAME,com.oversea.aslauncher,🇭🇰 HK
+  - PROCESS-NAME,com.overseas.store.appstore,🇭🇰 HK
+
+
+# gps 虚拟定位规则
+  - PROCESS-NAME,com.rosteam.gpsemulator,🇭🇰 HK
+
+
+
+  # instagram
+  - DOMAIN-SUFFIX,instagram.com,🇭🇰 HK
+  - DOMAIN-KEYWORD,instagram,🇭🇰 HK
+  - PROCESS-NAME,com.instagram.android,🇭🇰 HK                   # ig视频
+  - PROCESS-NAME,com.instagram.barcelona,🇭🇰 HK             # Instagram推出的Threads应用
+
+  # discord  聊天室规则
+  - PROCESS-NAME,com.discord,🇭🇰 HK                        # Discord
+
+  # whatsapp 规则
+  - DOMAIN-SUFFIX,whatsapp.com,🇭🇰 HK
+  - DOMAIN-SUFFIX,whatsapp.net,🇭🇰 HK
+  - DOMAIN-KEYWORD,whatsapp,🇭🇰 HK
+  - PROCESS-NAME,com.whatsapp,🇭🇰 HK
+
+  # twitch 规则
+  - DOMAIN-SUFFIX,twitch.com,🇭🇰 HK
+  - DOMAIN-KEYWORD,twitch,🇭🇰 HK
+  - PROCESS-NAME,tv.twitch.android.app,🇭🇰 HK
+
+  # Facebook 规则
+  - DOMAIN-SUFFIX,facebook.com,🇭🇰 HK
+  - DOMAIN-KEYWORD,facebook,🇭🇰 HK
+  - PROCESS-NAME,com.facebook.orca,🇭🇰 HK             # 脸书短信
+  - PROCESS-NAME,com.facebook.katana,🇭🇰 HK
+
+
+
+# tiktok和.lite极速版 规则
+  - DOMAIN-SUFFIX,tiktok.com,🇹🇼 TW
+  - DOMAIN-SUFFIX,tiktokv.com,🇹🇼 TW                         # 视频流与资源加载核心域名
+  - DOMAIN-SUFFIX,tiktokcdn.com,🇹🇼 TW
+
+  - DOMAIN-SUFFIX,muscdn.com,🇹🇼 TW
+  - DOMAIN-SUFFIX,akamaized.net,🇹🇼 TW      # CDN 子域名
+  - DOMAIN-SUFFIX,musicaly.ly,🇹🇼 TW             # 历史遗留的相关域名
+  - DOMAIN-SUFFIX,byteoversea.com,🇹🇼 TW
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,🇹🇼 TW       # 海外CDN节点（美洲区域）
+  - DOMAIN-SUFFIX,tiktokcdn-eu.com,🇹🇼 TW        # 海外CDN节点（欧洲区域）
+
+
+
+
+  - DOMAIN-SUFFIX,seller.us.tiktokshopglobalselling.com,🇹🇼 TW
+
+
+
+  - DOMAIN-SUFFIX,seller.uk.tiktokshopglobalselling.com,🇹🇼 TW
+  - DOMAIN-SUFFIX,tiktok-shops.com,🇹🇼 TW
+  - DOMAIN-SUFFIX,tiktokads.com,🇹🇼 TW 
+  - DOMAIN-SUFFIX,live-tiktok.com,🇹🇼 TW 
+  - DOMAIN-SUFFIX,larksuite.com,🇹🇼 TW        # Lark云雀
+  - DOMAIN-KEYWORD,tiktok,🇹🇼 TW
+  - DOMAIN-SUFFIX,tiktokshop.com,🇹🇼 TW
+  - DOMAIN-KEYWORD,zhiliaoapp,🇹🇼 TW
+  - DOMAIN-KEYWORD,zhiliaoapp.musically,🇹🇼 TW  
+  - PROCESS-NAME,com.tiktok.lite.go,🇹🇼 TW                 # tiktok极速版
+  - PROCESS-NAME,com.zhiliaoapp.musically,🇹🇼 TW      # 全球版本和非洲版本
+  - PROCESS-NAME,com.ss.android.ugc.trill,🇹🇼 TW       # 亚洲和东南亚版本
+  - PROCESS-NAME,com.tiktokshop.serller,🇹🇼 TW         # 商店
+
+
+
+
+  - DOMAIN-SUFFIX,bad.news,🇭🇰 HK
+
+  - PROCESS-NAME,sg.bigo.live,🇭🇰 HK
+
+  - DOMAIN-SUFFIX,twitter.com,🐦 TwitterX
+  - DOMAIN-KEYWORD,twitter,🐦 TwitterX
+  - PROCESS-NAME,com.twitter.android,🐦 TwitterX
+
+  - PROCESS-NAME,com.microsoft.copilot,🇭🇰 HK
+  - PROCESS-NAME,com.microsoft.emmx,🕹️ 手动选择 ✈️
+
+# ===== Outlook APP 进程分流 =====
+  - PROCESS-NAME,com.microsoft.office.outlook,✉️ outlook # 安卓 Outlook 客户端进程，强制走代理
+
+  # ===== Outlook / 登录认证 =====
+  - DOMAIN-SUFFIX,outlook.com,✉️ outlook # Outlook 邮箱主域名（收发邮件/接口）
+  - DOMAIN-SUFFIX,office.com,✉️ outlook # Office 首页及部分服务入口
+  - DOMAIN-SUFFIX,office365.com,✉️ outlook # Office 365 服务域名
+  - DOMAIN-SUFFIX,live.com,✉️ outlook # 微软账号体系（老 Hotmail / Live）
+  - DOMAIN-SUFFIX,msauth.net,✉️ outlook # 微软认证服务（登录验证）
+  - DOMAIN-SUFFIX,msftauth.net,✉️ outlook # 微软认证服务（备用/重定向）
+  - DOMAIN-SUFFIX,login.microsoftonline.com,✉️ outlook # 微软统一登录入口（核心）
+  - DOMAIN-SUFFIX,login.live.com,✉️ outlook # 微软账号登录入口（老体系）
+
+  # ===== 邮件协议服务 =====
+  - DOMAIN-SUFFIX,outlook.office365.com,✉️ outlook # Exchange 在线服务（核心接口）
+  - DOMAIN-SUFFIX,smtp.office365.com,✉️ outlook # SMTP 发信服务器
+  - DOMAIN-SUFFIX,imap-mail.outlook.com,✉️ outlook # IMAP 收信服务器
+  - DOMAIN-SUFFIX,pop-mail.outlook.com,✉️ outlook # POP3 收信服务器（较少用）
+
+  # ===== CDN / 静态资源 =====
+  - DOMAIN-SUFFIX,office.net,✉️ outlook # Office 静态资源域名（JS/CSS）
+  - DOMAIN-SUFFIX,officecdn.microsoft.com,✉️ outlook # Office CDN 加速（很关键，不走代理会卡）
+  - DOMAIN-SUFFIX,assets.office.net,✉️ outlook # Office 资源加载（UI/脚本）
+
+  # ===== Microsoft 关键字匹配（兜底，范围较大）=====
+  - DOMAIN-KEYWORD,microsoft,✉️ outlook # 所有包含 microsoft 的域名（范围大，可能影响其他微软服务）
+  - DOMAIN-KEYWORD,office,✉️ outlook # 所有包含 office 的域名（可能包含非邮箱流量）
+  - DOMAIN-KEYWORD,outlook,✉️ outlook # 所有包含 outlook 的域名（邮箱相关兜底）
+
+  # ===== Microsoft 其他服务（补充）=====
+  - DOMAIN-SUFFIX,microsoft.com,✉️ outlook # 微软官网及部分 API
+  - DOMAIN-SUFFIX,microsoftonline.com,✉️ outlook # 微软云服务（账号/接口）
+  - DOMAIN-SUFFIX,msedge.net,✉️ outlook # Edge / 微软网络服务（部分接口依赖）
+  - DOMAIN-SUFFIX,azure.com,✉️ outlook # Azure 云服务（部分邮件/认证走这里）
+
+
+
+
+  - DOMAIN,time.android.com,🇺🇸 US # 时间
+
+
+
+# tg代理 有的tg代理 在使用外网的情况下不能连接必须改为直连
+  - IP-CIDR,156.229.167.23/32,IPV4V6DIRECT,no-resolve
+  - IP-CIDR,143.14.105.10/32,IPV4V6DIRECT,no-resolve
+  - IP-CIDR,172.245.43.220/32,IPV4V6DIRECT,no-resolve
+  - IP-CIDR,185.132.53.40/32,IPV4V6DIRECT,no-resolve
+  - IP-CIDR,43.201.253.200/32,IPV4V6DIRECT,no-resolve
+
+
+
+# 电报
+  # IPv4 官方服务器
+  - IP-CIDR,91.108.0.0/16,✈️ Telegram,no-resolve
+  - IP-CIDR,95.161.64.0/20,✈️ Telegram,no-resolve
+  - IP-CIDR,109.239.140.0/24,✈️ Telegram,no-resolve
+  - IP-CIDR,149.154.160.0/20,✈️ Telegram,no-resolve
+  - IP-CIDR,149.154.167.0/24,✈️ Telegram,no-resolve
+  - IP-CIDR,149.154.175.0/24,✈️ Telegram,no-resolve
+
+  # IPv6 官方服务器
+  - IP-CIDR6,2001:67c:4e8::/48,✈️ Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23d::/48,✈️ Telegram,no-resolve
+  - IP-CIDR6,2001:b28:f23f::/48,✈️ Telegram,no-resolve
+  - IP-CIDR6,2a06:98c0::/29,✈️ Telegram,no-resolve
+
+
+  - IP-CIDR,5.28.195.2/32,✈️ Telegram,no-resolve
+
+  - IP-CIDR,91.108.56.148/32,✈️ Telegram,no-resolve
+
+  # 官方域名
+  - DOMAIN-SUFFIX,t.me,✈️ Telegram
+  - DOMAIN-SUFFIX,tdesktop.com,✈️ Telegram
+  - DOMAIN-SUFFIX,telegra.ph,✈️ Telegram
+  - DOMAIN-SUFFIX,telegram.me,✈️ Telegram
+  - DOMAIN-SUFFIX,telegram.org,✈️ Telegram
+  - DOMAIN-SUFFIX,telesco.pe,✈️ Telegram
+
+  # WebK / API / CDN
+  - DOMAIN-SUFFIX,telegramcdn.com,✈️ Telegram
+  - DOMAIN-SUFFIX,telegram.org.ua,✈️ Telegram
+  - DOMAIN-SUFFIX,telegram.store,✈️ Telegram
+  - DOMAIN-SUFFIX,telegram-cdn.org,✈️ Telegram
+
+# tg进程
+  - PROCESS-NAME,org.telegram.messenger.web,✈️ Telegram
+  - PROCESS-NAME,org.thunderdog.challegram,✈️ Telegram
+  - PROCESS-NAME,org.telegram.messenger,✈️ Telegram
+
+
+
+
+  # 直播规则
+  - DOMAIN-SUFFIX,stream-link.org,🇭🇰 HK
+  - DOMAIN-KEYWORD,stream-link,🇭🇰 HK
+
+  - DOMAIN-SUFFIX,4gtv.tv,🇭🇰 HK
+  - DOMAIN-KEYWORD,4gtv,🇭🇰 HK
+
+  - DOMAIN-SUFFIX,serv00.net,🇭🇰 HK
+  - DOMAIN-KEYWORD,serv00,🇭🇰 HK
+
+
+
+
+
+
+
+# 蓝海 泛流量
+
+  - GEOIP,HK,🇭🇰 HK
+  - GEOIP,US,🇺🇸 US
+  - GEOIP,TW,🇹🇼 TW
+  - GEOIP,SG,🇸🇬 SG
+  - GEOIP,JP,🇯🇵 JP
+  - GEOIP,KR,🇰🇷 KR
+
+
+  - DOMAIN,fuchenyouzai.dpdns.org,⚖️ 负载均衡轮询 🇭🇰
+
+
+  - PROCESS-NAME,com.easy.abroad,🇭🇰 HK 
+# 华为出境易app 垫底 让其内容按照国家地区，先自动分流，走该走的地区 。最后香港兜底。
+
+
+  - PROCESS-NAME,com.fongmi.android.tv,DIRECT
+
+  - PROCESS-NAME,com.layaboxhmhz.gamehmhz.okys,DIRECT
+
+  - PROCESS-NAME,com.fongmi.android.mobile.v8a536,DIRECT
+  - PROCESS-NAME,com.fongmi.android.mobile.v7a536,DIRECT
+  
+  - PROCESS-NAME,com.fongmi.vodplus,DIRECT
+
+  - PROCESS-NAME,com.hlyt.gamehlythz.yscsp,DIRECT
+  - PROCESS-NAME,com.huawei.himovceie,DIRECT
+
+
+  - GEOSITE,geolocation-!cn,🐟 漏网之鱼
+# 匹配所有非中国大陆域名走漏网之鱼🐟
+  
+  
+  - MATCH,🐟 漏网之鱼
+  
+
+etag-support: true # 外部资源下载的 ETag 支持，默认为 true  开启 ETag 校验，订阅更新时只下载变化内容，省流量、更精准、更稳定。
+
+
+# 规则提供者。境外内容分流规则集 24小时自动更新
+rule-providers:
+  Netflixip: { type: http, behavior: classical, url: 'https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/refs/heads/main/Netflixip.yaml', interval: 86400, path: ./ruleset/2/Netflixip.yaml }
+
+
+
+ # 可选的加载模式如下standard：标准加载器memconservative：专为内存受限 (小内存) 设备优化的加载器 (默认值)
+
+geodata-loader: memconservative
+
+
+
+# 自定义 geodata 规则数据文件（分流核心数据库）
+geox-url:
+  geoip: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"              # IP 规则库：按国家/地区/运营商匹配 IP，实现 IP 精准分流
+  geosite: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"        # 域名规则库：按网站/应用/分类匹配域名，实现域名精准分流
+  mmdb: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb"           # 精准 IP 归属库：比 geoip 更详细，用于 IP 定位与分流
+  asn: "https://github.com/xishang0128/geoip/releases/download/latest/GeoLite2-ASN.mmdb"
+  
+
+# geox-url:
+  # geoip: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  # geosite: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  # mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
+  # asn: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb" # ASN 运营商库：识别 IP 所属公司/运营商，用于运营商分流
+
+
+
+geo-auto-update: true
+# 自动更新规则库：true=开启，false=关闭
+geo-update-interval: 24
+# 自动更新间隔：单位小时，24=每天更新一次
+
+# GeoSite 域名匹配引擎（决定域名匹配速度与兼容性）
+geosite-matcher: succinct
+# succinct：默认引擎，性能快、占用低，与 rule-set 兼容（推荐）
+# memconservative：兼容引擎，来自 V2Ray，仅规则不生效时使用，性能较差
+
+
+
+
+
+
+
+
+
+
+
