@@ -5527,6 +5527,16 @@ rules:
   - GEOIP,JP,🇯🇵 JP
   - GEOIP,KR,🇰🇷 KR
 
+# muse分流规则
+  - PROCESS-NAME,com.facebook.aura,🇺🇸 GV
+# Muse 官网与 App：muse.ai（含 www.muse.ai、api.muse.ai 等子域名）
+  - DOMAIN-SUFFIX,muse.ai,🇺🇸 GV
+# Muse 聊天通道：hatch.metaaivm.com 及每个会话的 <vm_id>.metaaivm.com
+  - DOMAIN-SUFFIX,metaaivm.com,🇺🇸 GV
+# Meta Model API（Muse Wonder / Muse Spark 模型 API）：api.meta.ai
+  - DOMAIN-SUFFIX,api.meta.ai,🇺🇸 GV
+# 可选 Meta AI 网页版，Muse 部分能力可能用到，按需取消注释
+  - DOMAIN-SUFFIX,meta.ai,🇺🇸 GV
 
   - DOMAIN,fuchenyouzai.dpdns.org,⚖️ 负载均衡轮询 🇭🇰
 
