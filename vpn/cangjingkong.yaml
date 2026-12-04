@@ -1,6 +1,6 @@
 # 苍井空 2026 🐴 躺平的床上不止你和我。
 # 悠哉⚙️功能设置与覆写
-# 悠哉配置文件 2026 年08月28日
+# 悠哉配置文件 2026 年11月30
 # 悠哉TG https://t.me/fuchenyouzaibot
 
 # 悠哉⚙️ 核心运行与性能 功能设置与覆写 悠哉配置文件 2026 年08月28日 悠哉TG https://t.me/fuchenyouzaibot
@@ -891,18 +891,18 @@ proxies:
     type: vless
     server: "2606:4700::"
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome    
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -910,18 +910,18 @@ proxies:
     type: vless
     server: 104.18.186.134
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome    
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"               # 默认写法 path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -930,103 +930,103 @@ proxies:
     type: vless
     server: 172.67.171.12
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4嘿嘿1
     type: vless
     server: 104.17.226.72
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4嘿嘿2
     type: vless
     server: 104.21.231.220
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘿嘿3
     type: vless
     server: 2803:f800:52:76de:6477:54dc:8162:397a
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘿嘿4
     type: vless
     server: 2606:4700:28:e18a:1e6d:2964:36c:969a
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘿嘿5
     type: vless
     server: 2606:4700:3032:f537:62ff:50dc:b3ca:30cb
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -1036,172 +1036,172 @@ proxies:
     type: vless
     server: 104.16.248.152
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"             # 默认写法 path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈0
     type: vless
     server: 104.16.151.93
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈1
     type: vless
     server: 104.17.185.133
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈2
     type: vless
     server: 104.19.51.175
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈3
     type: vless
     server: 104.16.241.187
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈4
     type: vless
     server: 104.16.250.53
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈5
     type: vless
     server: 104.16.150.254
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈6
     type: vless
     server: 104.17.25.77
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4哈哈7
     type: vless
     server: 104.17.173.160
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
   - name: v4哈哈8
     type: vless
     server: 104.19.39.142
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.HK.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -1210,120 +1210,120 @@ proxies:
     type: vless
     server: 104.20.54.246
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4嘻嘻1
     type: vless
     server: 104.20.50.208
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4嘻嘻2
     type: vless
     server: 104.20.53.138
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘻嘻3
     type: vless
     server: 2606:4700:8d7b:625:adf2:3908:56e3:1beb
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘻嘻4
     type: vless
     server: 2606:4700:8d9a:c8f6:10a1:d0d7:fe34:de14
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     client-fingerprint: chrome
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6嘻嘻5
     type: vless
     server: 2606:4700:99ef:5459:9205:91e4:6d39:85ec
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🐴 CJK Auto Rules
     type: vless
     server: ProxyIP.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     client-fingerprint: chrome
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -1332,410 +1332,410 @@ proxies:
     type: vless
     server: 162.159.128.137
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻2
     type: vless
     server: 162.159.135.190
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻3
     type: vless
     server: 162.159.129.97
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻4
     type: vless
     server: 162.159.130.116
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻5
     type: vless
     server: 162.159.133.167
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻6
     type: vless
     server: 162.159.134.209
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻7
     type: vless
     server: 162.159.136.28
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻8
     type: vless
     server: 162.159.137.223
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻9
     type: vless
     server: 162.159.140.238
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻10
     type: vless
     server: 162.159.142.146
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
     client-fingerprint: chrome    
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻11
     type: vless
     server: 162.159.143.118
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻12
     type: vless
     server: 162.159.141.186
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻13
     type: vless
     server: 162.159.152.123
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻14
     type: vless
     server: 162.159.153.185
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻15
     type: vless
     server: 162.159.153.6
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻16
     type: vless
     server: 162.159.152.93
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻17
     type: vless
     server: 162.159.129.80
     port: 2083
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻18
     type: vless
     server: 162.159.142.197
     port: 2083
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻19
     type: vless
     server: 162.159.134.48
     port: 2083
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇯🇵 v4嘻嘻20
     type: vless
     server: www.visa.co.jp
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.JP.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4吼吼0
     type: vless
     server: 213.210.4.49
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=213.210.4.49:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4吼吼1
     type: vless
     server: www.visa.com.tw
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=213.210.4.49:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v4吼吼2
     type: vless
     server: www.visa.com.tw
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.TW.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
   - name: v4吼吼3
     type: vless
     server: 213.210.4.49
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp:
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.TW.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -1744,375 +1744,375 @@ proxies:
     type: vless
     server: ProxyIP.TW.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.TW.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6吼吼5
     type: vless
     server: 43.213.148.173
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=43.213.148.173"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: v6吼吼6
     type: vless
     server: tw.william.us.ci
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=tw.william.us.ci"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v4新加坡1
     type: vless
     server: www.visa.com.sg
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v4新加坡2
     type: vless
     server: 104.18.12.229
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v4新加坡3
     type: vless
     server: 104.18.13.229
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v4新加坡4
     type: vless
     server: ProxyIP.SG.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v4新加坡5
     type: vless
     server: 104.27.120.80
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡1
     type: vless
     server: 2606:4700:9c6f:d246:cde:5127:4305:2b37
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡2
     type: vless
     server: 2606:4700:9c6d:1f63:a79c:eb0d:2ac4:3a20
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡3
     type: vless
     server: 2606:4700:9c6c:c091:3982:bc93:caa6:f3b9
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡4
     type: vless
     server: 2606:4700:9a9e:25a:36d8:125a:d49d:32f4
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡5
     type: vless
     server: 2606:4700:9aec:cf73:672a:842:691c:e24e
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡6
     type: vless
     server: 2606:4700:9a98:6ecb:4f0a:9801:db53:f57e
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡7
     type: vless
     server: 2606:4700:83bf:c5fd:4b32:2ef0:93e2:56e9
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡8
     type: vless
     server: 2606:4700:8d7b:1007:15c2:7894:1ecd:715c
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇬 v6新加坡9
     type: vless
     server: 2606:4700:90dd:8d5:4d5d:d289:7ef8:f416
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SG.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇰🇷 v4韩国1
     type: vless
     server: ProxyIP.KR.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=129.154.50.159:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇰🇷 v4韩国2
     type: vless
     server: ProxyIP.KR.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.KR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇰🇷 v4韩国3
     type: vless
     server: 64.176.227.171
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.KR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇰🇷 v4韩国4
     type: vless
     server: 123.111.169.70
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.KR.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇰🇷 v4韩国5
     type: vless
     server: 119.205.235.58
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=119.205.235.58"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -2121,324 +2121,324 @@ proxies:
     type: vless
     server: kr.william.us.ci
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome    
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=kr.william.us.ci"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国0
     type: vless
     server: 104.16.101.164
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国1
     type: vless
     server: 104.18.34.177
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     client-fingerprint: chrome
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=103.13.208.242"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国2
     type: vless
     server: 104.16.128.3
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     client-fingerprint: chrome
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=91.149.203.145"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国3
     type: vless
     server: 104.16.128.3
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=84.8.145.58"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国4
     type: vless
     server: 104.18.34.177
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国5
     type: vless
     server: 94.131.122.186
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国6
     type: vless
     server: ProxyIP.GB.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国7
     type: vless
     server: 104.18.116.161
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇬🇧 v4英国8
     type: vless
     server: 104.18.124.69
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.GB.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇩🇪 v4德国1
     type: vless
     server: 23.251.50.237
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.DE.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇩🇪 v4德国2
     type: vless
     server: ProxyIP.DE.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.DE.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇪 v4瑞典1
     type: vless
     server: 91.186.216.240
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SE.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇪 v4瑞典2
     type: vless
     server: ProxyIP.SE.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SE.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇸🇪 v4瑞典3
     type: vless
     server: 20.240.242.20
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.SE.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇳🇱 v4荷兰1
     type: vless
     server: 94.131.11.254
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.NL.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇳🇱 v4荷兰2
     type: vless
     server: ProxyIP.NL.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.NL.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇫🇮 v4芬兰1
     type: vless
     server: 31.57.61.217
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FI.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇫🇮 v4芬兰2
     type: vless
     server: ProxyIP.FI.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.FI.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -2446,188 +2446,188 @@ proxies:
     type: vless
     server: 209.38.12.25
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=209.38.12.25:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇨🇦 v4加拿大2
     type: vless
     server: 178.128.228.52
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=178.128.228.52:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇮🇳 v4印度0
     type: vless
     server: 167.179.27.92
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.IN.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇮🇳 v4印度1
     type: vless
     server: 167.179.27.92
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=167.179.27.92:443"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇷🇺 v4俄罗斯1
     type: vless
     server: ProxyIP.RU.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.RU.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇱🇻 v4拉脱维亚1
     type: vless
     server: ProxyIP.LV.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.LV.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇨🇦 v4加拿大3
     type: vless
     server: ProxyIP.CA.CMLiussss.net
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.CA.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🐥 shopify 🇭🇰
     type: vless
     server: www.shopify.com
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🐥 WTO 🇭🇰
     type: vless
     server: www.wto.org
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
     client-fingerprint: chrome
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🐥 pages
     type: vless
     server: pages.cloudflare.com
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 🇺🇸 workers
     type: vless
     server: workers.cloudflare.com
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     tcp: true
     udp: true
     tls: true
     client-fingerprint: chrome
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/pyip=ProxyIP.US.CMLiussss.net"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -2680,18 +2680,18 @@ proxies:
     type: vless
     server: 104.26.5.242
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     client-fingerprint: chrome
     tcp: true
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 
@@ -2699,18 +2699,18 @@ proxies:
     type: vless
     server: 104.26.5.242
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     client-fingerprint: chrome
     tcp: true
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
 
 # 香港
@@ -2757,18 +2757,18 @@ proxies:
     type: vless
     server: 104.26.5.242
     port: 443
-    uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
+    uuid: dcf8afe4-f082-43cd-9c7e-efabc25fa905
     client-fingerprint: chrome
     tcp: true
     udp: true
     tls: true
     network: ws
     skip-cert-verify: false
-    servername: weikeduo.dpdns.org
+    servername: aiyawoqushangtoule.dpdns.org
     ws-opts:
       path: "/?ed=2560"
       headers:
-        Host: weikeduo.dpdns.org
+        Host: aiyawoqushangtoule.dpdns.org
 
   - name: 'sk51路过☁️'
     type: socks5
@@ -3037,21 +3037,6 @@ proxy-groups:
       - '🐦 TwitterX'
       - '✉️ outlook'
       - '☁️ OneDrive'
-      - '入口起飞 🛫'
-      - '🇭🇰 出口落地 🛬'
-      - 'sk51'
-      - 'sk52'     
-      - 'sk53'
-      - 'sk51路过☁️'
-      - 'sk52落地🛬'
-      - '🇺🇸 hy2ATT1'
-      - 'sk5-1香港'
-      - 'sk5-2台湾'
-      - 'sk5-3日本'
-      - 'sk5-4新加坡'
-      - 'sk5-5美国'
-      - 'sk5-6新西兰'
-      - 'sk5-7'
       - 'DIRECT'
       - '直连'
       - 'ipv4直连'
@@ -3084,7 +3069,21 @@ proxy-groups:
       - v6吼吼4
       - v6吼吼5
       - v6吼吼6       
-
+      - '入口起飞 🛫'
+      - '🇭🇰 出口落地 🛬'
+      - 'sk51'
+      - 'sk52'     
+      - 'sk53'
+      - 'sk51路过☁️'
+      - 'sk52落地🛬'
+      - '🇺🇸 hy2ATT1'
+      - 'sk5-1香港'
+      - 'sk5-2台湾'
+      - 'sk5-3日本'
+      - 'sk5-4新加坡'
+      - 'sk5-5美国'
+      - 'sk5-6新西兰'
+      - 'sk5-7'
 
 
      
@@ -3105,98 +3104,6 @@ proxy-groups:
       - v6嘿嘿3
       - v6嘿嘿4
       - v6嘿嘿5
-
-
-
-
-
-# 一层示例 入口起飞分组
-
-  - name: '入口起飞 🛫'
-    type: select
-    include-all: false
-    interval: 3600
-    url: 'https://www.gstatic.com/generate_204'
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
-    proxies:
-      - 'E🛫'
-      - 'F🛫'
-
-
-
-
-# 手动选择 落地出口
-
-  - name: '🇭🇰 出口落地 🛬'
-    type: select
-    # include-all: true
-    exclude-type: direct
-    interval: 3600
-    tolerance: 100
-    url: https://www.gstatic.com/generate_204
-    # filter: "(?i)(嘿嘿|哈哈|美国|🇺🇸|US|港|香港|hk|🇭🇰|hongkong|hong kong)"
-    exclude-filter: "(?i)(F节点起飞|E节点起飞🛫|www|visa|icook)"
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
-    proxies:
-      - 'sk51'
-      - 'sk52'     
-      - 'sk53'
-      - '🇺🇸 hy2ATT1'
-      - 'sk5-1香港'
-      - 'sk5-2台湾'
-      - 'sk5-3日本'
-      - 'sk5-4新加坡'
-      - 'sk5-5美国'
-      - 'sk5-6新西兰'
-      - 'sk5-7'
-
-
-
-
-# 二层示例  入口起飞
-
-  - name: '入口起飞 🛫🛫'
-    type: select
-   # include-all: true
-    exclude-type: direct
-    interval: 3600
-    url: https://www.gstatic.com/generate_204
-   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
-    exclude-filter: "(?i)(www|visa|icook)"
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
-    proxies:
-      - 'A🛫'
-
-
-
-
-
-  - name: '中途路过 ☁️'
-    type: select
-   # include-all: true
-    exclude-type: direct
-    interval: 3600
-    url: https://www.gstatic.com/generate_204
-    # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
-    exclude-filter: "(?i)(www|visa|icook)"
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/路过.JPG"
-    proxies:
-      - 'sk51路过☁️'
-
-
-
-
-  - name: '出口落地 🛬🛬'
-    type: select
-    # include-all: true
-    exclude-type: direct
-    interval: 3600
-    url: https://www.gstatic.com/generate_204
-   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
-    exclude-filter: "(?i)(www|visa|icook)"
-    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
-    proxies:
-      - 'sk52落地🛬'
 
 
 
@@ -4284,6 +4191,98 @@ proxy-groups:
 
 
 
+# 一层示例 入口起飞分组
+
+  - name: '入口起飞 🛫'
+    type: select
+    include-all: false
+    interval: 3600
+    url: 'https://www.gstatic.com/generate_204'
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
+    proxies:
+      - 'E🛫'
+      - 'F🛫'
+
+
+
+
+# 手动选择 落地出口
+
+  - name: '🇭🇰 出口落地 🛬'
+    type: select
+    # include-all: true
+    exclude-type: direct
+    interval: 3600
+    tolerance: 100
+    url: https://www.gstatic.com/generate_204
+    # filter: "(?i)(嘿嘿|哈哈|美国|🇺🇸|US|港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(F节点起飞|E节点起飞🛫|www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
+    proxies:
+      - 'sk51'
+      - 'sk52'     
+      - 'sk53'
+      - '🇺🇸 hy2ATT1'
+      - 'sk5-1香港'
+      - 'sk5-2台湾'
+      - 'sk5-3日本'
+      - 'sk5-4新加坡'
+      - 'sk5-5美国'
+      - 'sk5-6新西兰'
+      - 'sk5-7'
+
+
+
+
+# 二层示例  入口起飞
+
+  - name: '入口起飞 🛫🛫'
+    type: select
+   # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/起飞.jpg"
+    proxies:
+      - 'A🛫'
+
+
+
+
+
+  - name: '中途路过 ☁️'
+    type: select
+   # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+    # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/路过.JPG"
+    proxies:
+      - 'sk51路过☁️'
+
+
+
+
+  - name: '出口落地 🛬🛬'
+    type: select
+    # include-all: true
+    exclude-type: direct
+    interval: 3600
+    url: https://www.gstatic.com/generate_204
+   # filter: "(?i)(港|香港|hk|🇭🇰|hongkong|hong kong)"
+    exclude-filter: "(?i)(www|visa|icook)"
+    icon: "https://gh-proxy.com/https://raw.githubusercontent.com/fuchenyouzai/tg-fuchenyouzaibot/main/3/降落.JPG"
+    proxies:
+      - 'sk52落地🛬'
+
+
+
+
+
 
 
 
@@ -4294,9 +4293,9 @@ proxy-groups:
 rules:  
   - DOMAIN-SUFFIX,ip.sb,🕹️ 手动选择 ✈️
 
-  - PROCESS-NAME,com.liteapks.androidapps,IPV4V6DIRECT
+  - PROCESS-NAME,com.liteapks.androidapps,DIRECT
 
-  - DOMAIN-SUFFIX,liteapks.com,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,liteapks.com,DIRECT
 
   - DOMAIN-SUFFIX,apkmirror.com,🕹️ 手动选择 ✈️  
   
@@ -4304,35 +4303,115 @@ rules:
 # 金牌
   - DOMAIN-SUFFIX,blbtgg.com,DIRECT
   - DOMAIN-SUFFIX,kqgfbs.com,DIRECT
+  - DOMAIN-SUFFIX,jxshdzs.com,DIRECT
+  - DOMAIN-SUFFIX,y2s52n7.com,DIRECT
+  - DOMAIN-SUFFIX,jxshdzs.com,DIRECT
+  - DOMAIN-SUFFIX,sizhengxt.com,DIRECT
+  - DOMAIN-SUFFIX,2bwmv4.com,DIRECT
+  - DOMAIN-SUFFIX,sizhengxt.com,DIRECT
+  - DOMAIN-SUFFIX,tjrongze.com,DIRECT  
+  - DOMAIN-SUFFIX,hkybqufgh.com,DIRECT   
+  - DOMAIN-SUFFIX,sizhengxt.com,DIRECT   
+  - DOMAIN-SUFFIX,9zhoukj.com,DIRECT      
+  - DOMAIN-SUFFIX,jiabaide.cn,DIRECT     
+  - DOMAIN-SUFFIX,jiabaide.cn,DIRECT  
+ 
 
+# ksweb termux
+  - PROCESS-NAME,com.termux,DIRECT
+  - PROCESS-NAME,ru.kslabs.ksweb,DIRECT
+
+
+# 贝锐
+
+  - PROCESS-NAME,com.oray.peanuthull,DIRECT
+  - PROCESS-NAME,com.oray.peanuthull.tunnel,DIRECT
+
+  - DOMAIN-KEYWORD,KSWEB,DIRECT
+  - PROCESS-NAME,ru.kslabs.kswebAPI33,DIRECT
+
+# 央视咪咕
+  - DOMAIN-SUFFIX,cctv.com,DIRECT
+  - DOMAIN-SUFFIX,cctv.cn,DIRECT
+  - DOMAIN-SUFFIX,yangshipin.cn,DIRECT
+  - DOMAIN-SUFFIX,miguvideo.com,DIRECT
+  - DOMAIN-KEYWORD,miguvideo,DIRECT
+  - DOMAIN-KEYWORD,yangshipin,DIRECT
+  - DOMAIN-KEYWORD,cctv,DIRECT
+
+# 贝锐主域名、花生壳后台、API、隧道节点
+  - DOMAIN-SUFFIX,oray.com,DIRECT
+  - DOMAIN-SUFFIX,oray.net,DIRECT
+  - DOMAIN-SUFFIX,oray.cn,DIRECT
+  - DOMAIN-SUFFIX,hsk.oray.com,DIRECT
+  - DOMAIN-SUFFIX,console.hsk.oray.com,DIRECT
+  - DOMAIN-SUFFIX,b.oray.com,DIRECT
+  - DOMAIN-SUFFIX,ddns.oray.com,DIRECT
+
+# 花生壳壳域名后缀（你外网访问的xxx.vicp.net / xxx.3322.org）
+  - DOMAIN-SUFFIX,vicp.net,DIRECT
+  - DOMAIN-SUFFIX,3322.org,DIRECT
+  - DOMAIN-SUFFIX,freeddns.org,DIRECT
+
+# 向日葵、蒲公英（同属贝锐，一并加上）
+  - DOMAIN-SUFFIX,sunlogin.com,DIRECT
+  - DOMAIN-SUFFIX,pgy.oray.com,DIRECT
+
+
+  - PROCESS-NAME,318859tf12xd,DIRECT
+  - DOMAIN-SUFFIX,vicp.fun,DIRECT
+
+
+
+# pubg 游戏内容
+  - PROCESS-NAME,com.tencent.ig,🎮 PUBG 🇭🇰
+  - DOMAIN-SUFFIX,pubgmobile.com,🎮 PUBG 🇭🇰
+  - DOMAIN-SUFFIX,proximabeta.com,🎮 PUBG 🇭🇰
+  - DOMAIN-SUFFIX,levelinfinite.com,🎮 PUBG 🇭🇰  
 
 # 域名
-  - DOMAIN-SUFFIX,dash.domain.digitalplat.org,IPV4V6DIRECT
-  - DOMAIN-KEYWORD,digitalplat.org,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,dash.domain.digitalplat.org,DIRECT
+  - DOMAIN-KEYWORD,digitalplat.org,DIRECT
 
-  - PROCESS-NAME,com.tencent.ig,🎮 PUBG 🇭🇰
 
-  - DOMAIN-KEYWORD,gh-proxy.com,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,gh-proxy.com,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,chakaitui.dpdns.org,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,check.proxyip.cmliussss.net,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,shijindui.dpdns.org,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,raw.githubusercontent.com,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,github.com,IPV4V6DIRECT  
-  - DOMAIN-SUFFIX,testingcf.jsdelivr.net,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,fastly.jsdelivr.net,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,cdn.jsdelivr.net,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,gh-proxy.org,DIRECT
+  - DOMAIN-SUFFIX,v4.gh-proxy.org,DIRECT
+  - DOMAIN-SUFFIX,v6.gh-proxy.org,DIRECT
+  - DOMAIN-SUFFIX,cdn.gh-proxy.org,DIRECT
+
+  - DOMAIN-SUFFIX,axisnow.gh-proxy.org,DIRECT
+  - DOMAIN-SUFFIX,github.akams.cn,DIRECT
+
+
+  - DOMAIN-KEYWORD,gh-proxy.com,DIRECT
+  - DOMAIN-SUFFIX,gh-proxy.com,DIRECT
+  - DOMAIN-SUFFIX,check.proxyip.cmliussss.net,DIRECT
+
+  - DOMAIN-SUFFIX,testingcf.jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,fastly.jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,cdn.jsdelivr.net,DIRECT
+  
+  - DOMAIN-SUFFIX,shijindui.dpdns.org,DIRECT
+  - DOMAIN-SUFFIX,chakaitui.dpdns.org,DIRECT
+
+# github
+
+  - DOMAIN-SUFFIX,github.com,🇺🇸 GV
+  - DOMAIN-SUFFIX,githubusercontent.com,🇺🇸 GV    
+  - DOMAIN-SUFFIX,raw.githubusercontent.com,🇺🇸 GV
+
+
 
 
 
 # ipv6 测试
-  - DOMAIN-SUFFIX,test-ipv6.com,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,test-ipv6.ro,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,test-ipv6.carnet.hr,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,test-ipv6.roedu.net,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,ipv6ready.me,IPV4V6DIRECT
-  - DOMAIN-SUFFIX,test-ipv6.freerangecloud.com,IPV4V6DIRECT
-  - DOMAIN-KEYWORD,test-ipv6,IPV4V6DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.com,DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.ro,DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.carnet.hr,DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.roedu.net,DIRECT
+  - DOMAIN-SUFFIX,ipv6ready.me,DIRECT
+  - DOMAIN-SUFFIX,test-ipv6.freerangecloud.com,DIRECT
+  - DOMAIN-KEYWORD,test-ipv6,DIRECT
 
   - DOMAIN-SUFFIX,fast.com,🕹️ 手动选择 ✈️
   - DOMAIN-SUFFIX,ip.cn,🕹️ 手动选择 ✈️
@@ -5398,7 +5477,7 @@ rules:
 
 
 
-  - DOMAIN-SUFFIX,bad.news,🇭🇰 HK
+  - DOMAIN-SUFFIX,bad.news,🇺🇸 GV
 
   - PROCESS-NAME,sg.bigo.live,🇭🇰 HK
 
@@ -5516,8 +5595,6 @@ rules:
 
 
 
-
-
 # 蓝海 泛流量
 
   - GEOIP,HK,🇭🇰 HK
@@ -5527,16 +5604,18 @@ rules:
   - GEOIP,JP,🇯🇵 JP
   - GEOIP,KR,🇰🇷 KR
 
+
 # muse分流规则
   - PROCESS-NAME,com.facebook.aura,🇺🇸 GV
-# Muse 官网与 App：muse.ai（含 www.muse.ai、api.muse.ai 等子域名）
+ # Muse 官网与 App：muse.ai（含 www.muse.ai、api.muse.ai 等子域名）
   - DOMAIN-SUFFIX,muse.ai,🇺🇸 GV
-# Muse 聊天通道：hatch.metaaivm.com 及每个会话的 <vm_id>.metaaivm.com
+  # Muse 聊天通道：hatch.metaaivm.com 及每个会话的 <vm_id>.metaaivm.com
   - DOMAIN-SUFFIX,metaaivm.com,🇺🇸 GV
-# Meta Model API（Muse Wonder / Muse Spark 模型 API）：api.meta.ai
+  # Meta Model API（Muse Wonder / Muse Spark 模型 API）：api.meta.ai
   - DOMAIN-SUFFIX,api.meta.ai,🇺🇸 GV
-# 可选 Meta AI 网页版，Muse 部分能力可能用到，按需取消注释
+  # 可选 Meta AI 网页版，Muse 部分能力可能用到，按需取消注释
   - DOMAIN-SUFFIX,meta.ai,🇺🇸 GV
+
 
   - DOMAIN,fuchenyouzai.dpdns.org,⚖️ 负载均衡轮询 🇭🇰
 
@@ -5544,7 +5623,10 @@ rules:
   - PROCESS-NAME,com.easy.abroad,🇭🇰 HK 
 # 华为出境易app 垫底 让其内容按照国家地区，先自动分流，走该走的地区 。最后香港兜底。
 
-
+  - PROCESS-NAME,com.hisen.android.tv,DIRECT
+  
+  - PROCESS-NAME,com.hisen.android.tv,DIRECT
+  
   - PROCESS-NAME,com.fongmi.android.tv,DIRECT
 
   - PROCESS-NAME,com.layaboxhmhz.gamehmhz.okys,DIRECT
